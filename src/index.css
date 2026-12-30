@@ -1,19 +1,20 @@
 :root {
-  --dark: #111418;
-  --dark-surface: #181c22;
-  --dark-border: rgba(255, 255, 255, 0.12);
-  --bg: #faf9f7;
+  --black: #0b0b0c;
+  --black-soft: #131315;
+  --ivory: #f8f5ef;
+  --ivory-soft: #f1ece2;
   --white: #ffffff;
-  --surface-light: #f0ede7;
-  --tan: #b89674;
-  --tan-hover: #a68462;
-  --text: #161616;
-  --muted: #6e6c68;
-  --border: #e6e2dc;
+  --gold: #c9a96a;
+  --gold-hover: #b89552;
+  --text: #171717;
+  --muted: #66635d;
+  --border: #e5dfd3;
+  --border-dark: rgba(255, 255, 255, 0.12);
   --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --shadow-hover: 0 12px 28px rgba(17, 20, 24, 0.1);
+  --radius-none: 0px;
+  --radius-media: 2px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-hover: 0 18px 42px rgba(11, 11, 12, 0.08);
 }
 
 *,
@@ -29,7 +30,7 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  background-color: var(--bg);
+  background-color: var(--ivory);
   color: var(--text);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
@@ -55,7 +56,7 @@ h6 {
 
 .aerox-app {
   font-family: var(--font);
-  background-color: var(--bg);
+  background-color: var(--ivory);
   color: var(--text);
   min-height: 100vh;
   display: flex;
@@ -64,18 +65,18 @@ h6 {
 }
 
 .aerox-container {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
 }
 
 /* =====================================================
-   SUBTLE ANIMATIONS
+   SMOOTH SCROLL FADE & ENTRANCE
    ===================================================== */
 @keyframes aeroxFadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -85,8 +86,9 @@ h6 {
 
 .aerox-reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+  will-change: opacity, transform;
 }
 
 .aerox-reveal.is-visible {
@@ -106,28 +108,30 @@ h6 {
 }
 
 /* =====================================================
-   BUTTONS & PLACEHOLDERS
+   SHARP BUTTONS & PLACEHOLDERS
    ===================================================== */
 .aerox-btn-tan {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background-color: var(--tan);
-  color: var(--text);
-  border: 1px solid var(--tan);
-  padding: 13px 28px;
-  font-size: 13.5px;
+  gap: 12px;
+  background-color: var(--gold);
+  color: var(--black);
+  border: 1px solid var(--gold);
+  padding: 14px 32px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.2px;
-  border-radius: var(--radius-sm);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition: background-color 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury),
+    color 0.3s var(--ease-luxury), transform 0.3s var(--ease-luxury);
 }
 
 .aerox-btn-tan:hover {
-  background-color: var(--tan-hover);
-  border-color: var(--tan-hover);
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
   transform: translateY(-1px);
 }
 
@@ -135,29 +139,32 @@ h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   background-color: transparent;
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  padding: 12px 26px;
-  font-size: 13.5px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 13px 30px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.2px;
-  border-radius: var(--radius-sm);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition: background-color 0.3s var(--ease-luxury), color 0.3s var(--ease-luxury),
+    border-color 0.3s var(--ease-luxury), transform 0.3s var(--ease-luxury);
 }
 
 .aerox-btn-outline-white:hover {
-  background-color: var(--white);
-  color: var(--dark);
-  border-color: var(--white);
+  background-color: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
   transform: translateY(-1px);
 }
 
 .aerox-btn-sm {
-  padding: 10px 20px;
-  font-size: 12.5px;
+  padding: 11px 24px;
+  font-size: 11.5px;
+  letter-spacing: 1.6px;
 }
 
 .aerox-placeholder {
@@ -167,44 +174,44 @@ h6 {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 16px;
+  padding: 20px;
 }
 
 .aerox-placeholder--light {
-  background-color: #eceae5;
-  color: #77746d;
+  background-color: #ebe6dc;
+  color: #706c64;
 }
 
 .aerox-placeholder--dark {
-  background-color: #1c2026;
-  color: rgba(255, 255, 255, 0.65);
+  background-color: #141416;
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .aerox-placeholder-frame {
   width: 100%;
   height: 100%;
-  border: 1px dashed currentColor;
-  opacity: 0.65;
-  border-radius: var(--radius-sm);
+  border: 1px solid rgba(201, 169, 106, 0.35);
+  border-radius: var(--radius-none);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px;
+  gap: 10px;
+  padding: 12px;
 }
 
 .aerox-placeholder-label {
   font-size: 10.5px;
-  letter-spacing: 0.4px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
   word-break: break-word;
 }
 
 /* =====================================================
-   DARK HEADER (#111418)
+   DARK HEADER (#0B0B0C)
    ===================================================== */
 .main-navbar {
-  background-color: var(--dark);
+  background-color: var(--black);
   color: var(--white);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: sticky;
@@ -213,13 +220,13 @@ h6 {
 }
 
 .main-navbar-inner {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 15px 28px;
+  padding: 17px 32px;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 .nav-brand {
@@ -227,27 +234,27 @@ h6 {
   flex-direction: column;
   align-items: flex-start;
   line-height: 1;
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 5.5px;
   color: var(--white);
   margin: 0;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: opacity 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .nav-brand:hover {
-  opacity: 0.88;
+  color: var(--gold);
 }
 
 .nav-brand-sub {
-  font-size: 8.5px;
-  letter-spacing: 2.6px;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 8px;
+  letter-spacing: 3.4px;
+  color: rgba(255, 255, 255, 0.6);
   font-weight: 400;
-  margin-top: 4px;
+  margin-top: 5px;
   text-transform: uppercase;
 }
 
@@ -255,23 +262,24 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 30px;
+  gap: 34px;
 }
 
 .nav-link-btn {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12.5px;
   font-weight: 400;
-  letter-spacing: 0.2px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
   cursor: pointer;
   padding: 6px 0;
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
   white-space: nowrap;
 }
 
@@ -281,15 +289,20 @@ h6 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1.5px;
-  background-color: var(--white);
+  height: 1px;
+  background-color: var(--gold);
   transform: scaleX(0);
-  transition: transform 0.22s ease;
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-luxury);
 }
 
 .nav-link-btn:hover,
 .nav-link-btn.is-active {
   color: var(--white);
+}
+
+.nav-link-btn:hover {
+  color: var(--gold);
 }
 
 .nav-link-btn:hover::after,
@@ -298,8 +311,8 @@ h6 {
 }
 
 .nav-caret {
-  font-size: 10px;
-  opacity: 0.7;
+  font-size: 9px;
+  opacity: 0.65;
 }
 
 .nav-actions {
@@ -319,42 +332,49 @@ h6 {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--radius-none);
   position: relative;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .nav-icon-btn:hover {
-  color: var(--tan);
-  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--gold);
 }
 
 .nav-badge {
   position: absolute;
   top: 2px;
   right: 1px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  background-color: var(--tan);
-  color: var(--dark);
-  font-size: 10px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  background-color: var(--gold);
+  color: var(--black);
+  font-size: 9.5px;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .nav-admin-btn {
-  margin-left: 4px;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
+  margin-left: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-none);
   cursor: pointer;
   font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
   white-space: nowrap;
-  font-size: 12px;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-size: 11px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav-admin-btn:hover {
+  background-color: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: var(--black) !important;
 }
 
 .nav-admin-label-full {
@@ -366,21 +386,22 @@ h6 {
 }
 
 .nav-search-bar {
-  background-color: #171b21;
+  background-color: #111113;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 10px 28px;
+  padding: 12px 32px;
 }
 
 .nav-search-inner {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-sm);
-  padding: 8px 14px;
+  gap: 12px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(201, 169, 106, 0.45);
+  border-radius: var(--radius-none);
+  padding: 8px 4px;
 }
 
 .nav-search-inner input {
@@ -391,19 +412,20 @@ h6 {
   outline: none;
   color: var(--white);
   font-size: 14px;
+  letter-spacing: 0.3px;
 }
 
 .nav-search-inner input::placeholder {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.48);
 }
 
 /* Mobile secondary menu strip */
 .mobile-nav-strip {
   display: none;
-  background-color: #171b21;
+  background-color: var(--black-soft);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 8px 16px;
-  gap: 18px;
+  padding: 10px 16px;
+  gap: 20px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -413,57 +435,68 @@ h6 {
 }
 
 /* =====================================================
-   HERO (#111418)
+   HERO (#0B0B0C)
    ===================================================== */
 .aerox-hero {
   position: relative;
-  background-color: var(--dark);
+  background-color: var(--black);
   color: var(--white);
   overflow: hidden;
+  border-bottom: 1px solid rgba(201, 169, 106, 0.2);
 }
 
 .aerox-hero-inner {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 58px 28px 66px 28px;
+  padding: 84px 32px 96px 32px;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 44px;
-  min-height: 495px;
-  animation: aeroxFadeUp 0.45s ease;
+  gap: 56px;
+  min-height: 580px;
+  animation: aeroxFadeUp 0.65s var(--ease-luxury);
 }
 
 .aerox-hero-eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 2.6px;
-  color: #b4b4b4;
+  letter-spacing: 3.4px;
+  color: rgba(255, 255, 255, 0.72);
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.aerox-hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--gold);
 }
 
 .aerox-hero-title {
-  font-size: clamp(40px, 5vw, 60px);
-  font-weight: 700;
-  line-height: 1.08;
+  font-size: clamp(42px, 5.2vw, 64px);
+  font-weight: 600;
+  line-height: 1.06;
   letter-spacing: -1px;
   color: var(--white);
-  margin: 0 0 18px 0;
+  margin: 0 0 22px 0;
 }
 
 .aerox-hero-highlight {
-  color: var(--tan);
+  color: var(--gold);
 }
 
 .aerox-hero-desc {
   font-size: 15px;
-  font-weight: 400;
-  line-height: 1.65;
-  color: #c5c7ca;
-  max-width: 440px;
-  margin: 0 0 30px 0;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #b8b8bc;
+  max-width: 430px;
+  margin: 0 0 38px 0;
 }
 
 .aerox-hero-visual {
@@ -471,94 +504,102 @@ h6 {
   justify-content: flex-end;
   align-items: center;
   width: 100%;
+  overflow: hidden;
 }
 
 .aerox-hero-img {
   width: 100%;
-  max-width: 510px;
-  aspect-ratio: 4 / 3.35;
+  max-width: 520px;
+  aspect-ratio: 4 / 3.4;
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
   display: block;
+  transition: transform 0.8s var(--ease-luxury);
+}
+
+.aerox-hero-visual:hover .aerox-hero-img {
+  transform: scale(1.03);
 }
 
 .aerox-hero-placeholder {
   width: 100%;
-  max-width: 510px;
-  aspect-ratio: 4 / 3.2;
-  background-color: #181c22;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-sm);
-  padding: 18px;
+  max-width: 520px;
+  aspect-ratio: 4 / 3.25;
+  background-color: var(--black-soft);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-none);
+  padding: 20px;
 }
 
 .aerox-hero-placeholder-box {
   width: 100%;
   height: 100%;
-  border: 1px dashed rgba(184, 150, 116, 0.45);
-  border-radius: var(--radius-sm);
+  border: 1px solid rgba(201, 169, 106, 0.32);
+  border-radius: var(--radius-none);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 10px;
-  color: rgba(255, 255, 255, 0.65);
-  padding: 20px;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 24px;
 }
 
 .aerox-hero-placeholder-title {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   color: var(--white);
 }
 
 .aerox-hero-placeholder-hint {
-  font-size: 12.5px;
-  color: #a9adb3;
+  font-size: 12px;
+  color: #9b9ba1;
+  letter-spacing: 0.4px;
 }
 
 .aerox-hero-placeholder-hint code {
-  color: var(--tan);
+  color: var(--gold);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .aerox-hero-controls {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 20px;
-  max-width: 1200px;
+  bottom: 26px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .aerox-hero-dots {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .aerox-hero-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: transparent;
+  width: 8px;
+  height: 2px;
+  border-radius: var(--radius-none);
+  border: none;
+  background-color: rgba(255, 255, 255, 0.32);
   padding: 0;
   cursor: pointer;
-  transition: width 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  transition: width 0.3s var(--ease-luxury), background-color 0.3s var(--ease-luxury);
 }
 
 .aerox-hero-dot.is-active {
-  width: 22px;
-  background-color: var(--white);
-  border-color: var(--white);
+  width: 28px;
+  background-color: var(--gold);
 }
 
 .aerox-hero-arrows {
@@ -568,11 +609,11 @@ h6 {
 }
 
 .aerox-hero-arrow {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background-color: rgba(17, 20, 24, 0.55);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-none);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: transparent;
   color: var(--white);
   font-size: 18px;
   line-height: 1;
@@ -580,13 +621,12 @@ h6 {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
 }
 
 .aerox-hero-arrow:hover {
-  background-color: var(--tan);
-  border-color: var(--tan);
-  color: var(--dark);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 /* =====================================================
@@ -594,93 +634,104 @@ h6 {
    ===================================================== */
 .aerox-categories {
   background-color: var(--white);
-  padding: 40px 0 36px 0;
-  border-bottom: 1px solid #efede8;
+  padding: 64px 0 60px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .aerox-categories-track {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
 .aerox-cat-item {
   background: none;
   border: none;
-  padding: 6px;
+  padding: 8px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   cursor: pointer;
   color: var(--text);
-  transition: transform 0.22s ease;
+  transition: transform 0.35s var(--ease-luxury);
 }
 
 .aerox-cat-item:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .aerox-cat-circle {
-  width: 82px;
-  height: 82px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
-  background-color: var(--white);
-  border: 1px solid #e6e3dd;
+  background-color: var(--ivory);
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text);
-  margin-bottom: 12px;
-  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  margin-bottom: 16px;
+  transition: border-color 0.3s var(--ease-luxury), background-color 0.3s var(--ease-luxury),
+    color 0.3s var(--ease-luxury);
 }
 
 .aerox-cat-circle svg {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
+  transition: transform 0.35s var(--ease-luxury);
 }
 
 .aerox-cat-item:hover .aerox-cat-circle {
-  border-color: var(--tan);
-  background-color: var(--bg);
-  color: var(--tan-hover);
+  border-color: var(--gold);
+  background-color: var(--white);
+  color: var(--gold);
+}
+
+.aerox-cat-item:hover .aerox-cat-circle svg {
+  transform: scale(1.06);
 }
 
 .aerox-cat-name {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   color: var(--text);
-  margin-bottom: 3px;
+  margin-bottom: 5px;
 }
 
 .aerox-cat-link {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
+  letter-spacing: 0.5px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  transition: color 0.2s ease, gap 0.2s ease;
+  gap: 5px;
+  transition: color 0.25s ease, gap 0.25s ease;
 }
 
 .aerox-cat-item:hover .aerox-cat-link {
-  color: var(--text);
-  gap: 7px;
+  color: var(--gold-hover);
+  gap: 8px;
 }
 
 /* =====================================================
-   BEST SELLERS (#FAF9F7) — 1 ROW OF 4 PRODUCTS
+   BEST SELLERS (#F8F5EF) — 1 ROW OF 4 PRODUCTS
    ===================================================== */
 .aerox-section {
-  background-color: var(--bg);
-  padding: 56px 0 44px 0;
+  background-color: var(--ivory);
+  padding: 96px 0 84px 0;
 }
 
 .aerox-section-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 26px;
+  gap: 20px;
+  margin-bottom: 42px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
 
@@ -688,17 +739,17 @@ h6 {
   display: block;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 1.6px;
+  letter-spacing: 3px;
   color: var(--muted);
   text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .aerox-section-title {
-  font-size: clamp(26px, 3vw, 32px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.4px;
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
   color: var(--text);
   margin: 0;
 }
@@ -706,50 +757,55 @@ h6 {
 .aerox-text-link {
   background: none;
   border: none;
+  border-bottom: 1px solid transparent;
   color: var(--text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 4px 0;
-  transition: color 0.2s ease, gap 0.2s ease;
+  transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
 }
 
 .aerox-text-link:hover {
-  color: var(--tan-hover);
-  gap: 9px;
+  color: var(--gold-hover);
+  border-bottom-color: var(--gold);
+  gap: 12px;
 }
 
 .aerox-loading-state {
   text-align: center;
-  padding: 48px 20px;
+  padding: 64px 20px;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 14px;
+  letter-spacing: 0.4px;
 }
 
 .aerox-bestsellers-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 26px;
 }
 
 .aerox-home-card {
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease;
+  transition: transform 0.4s var(--ease-luxury);
 }
 
 .aerox-home-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .aerox-home-card-media {
   position: relative;
-  aspect-ratio: 4 / 4.25;
-  background-color: #efede8;
-  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 4.4;
+  background-color: #ece8df;
+  border-radius: var(--radius-none);
   overflow: hidden;
   cursor: pointer;
 }
@@ -759,75 +815,83 @@ h6 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.7s var(--ease-luxury);
 }
 
 .aerox-home-card:hover .aerox-home-card-img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .aerox-heart-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 32px;
-  height: 32px;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background-color: var(--white);
-  border: 1px solid rgba(22, 22, 22, 0.08);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(23, 23, 23, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .aerox-heart-btn:hover {
   transform: scale(1.08);
-  border-color: var(--tan);
+  border-color: var(--gold);
 }
 
 .aerox-home-card-body {
-  padding: 12px 2px 0 2px;
+  padding: 16px 2px 4px 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.aerox-home-card:hover .aerox-home-card-body {
+  border-bottom-color: var(--gold);
 }
 
 .aerox-home-card-title {
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--text);
-  margin: 0 0 5px 0;
+  margin: 0 0 7px 0;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .aerox-home-card-title:hover {
-  color: var(--tan-hover);
+  color: var(--gold-hover);
 }
 
 .aerox-home-card-price-row {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 10px;
+  margin-bottom: 5px;
 }
 
 .aerox-home-card-price {
   font-size: 14.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
+  letter-spacing: 0.2px;
 }
 
 .aerox-home-card-mrp {
-  font-size: 12.5px;
-  color: #8f8d88;
+  font-size: 12px;
+  color: #8f8b83;
   text-decoration: line-through;
 }
 
 .aerox-home-card-meta {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -835,24 +899,24 @@ h6 {
    TWO PROMO BANNERS SIDE BY SIDE
    ===================================================== */
 .aerox-promos {
-  background-color: var(--bg);
-  padding: 8px 0 54px 0;
+  background-color: var(--ivory);
+  padding: 12px 0 96px 0;
 }
 
 .aerox-promos-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 26px;
 }
 
 .aerox-promo-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: stretch;
-  min-height: 250px;
-  border-radius: var(--radius-md);
+  min-height: 300px;
+  border-radius: var(--radius-none);
   overflow: hidden;
-  transition: transform 0.26s ease, box-shadow 0.26s ease;
+  transition: box-shadow 0.45s var(--ease-luxury), transform 0.45s var(--ease-luxury);
 }
 
 .aerox-promo-card:hover {
@@ -861,17 +925,19 @@ h6 {
 }
 
 .aerox-promo-card--light {
-  background-color: #eeece7;
+  background-color: var(--ivory-soft);
+  border: 1px solid var(--border);
   color: var(--text);
 }
 
 .aerox-promo-card--dark {
-  background-color: var(--dark);
+  background-color: var(--black);
+  border: 1px solid var(--black);
   color: var(--white);
 }
 
 .aerox-promo-copy {
-  padding: 34px 30px;
+  padding: 44px 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -880,40 +946,41 @@ h6 {
 
 .aerox-promo-eyebrow {
   font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 1.8px;
+  font-weight: 500;
+  letter-spacing: 2.8px;
   color: var(--muted);
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .aerox-promo-eyebrow--light {
-  color: #b4b6ba;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .aerox-promo-title {
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.4px;
   color: var(--text);
-  margin: 0 0 20px 0;
+  margin: 0 0 26px 0;
 }
 
 .aerox-promo-title--white {
   color: var(--white);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .aerox-promo-sub {
   font-size: 13.5px;
-  color: #c2c5ca;
-  margin: 0 0 22px 0;
-  line-height: 1.5;
+  font-weight: 300;
+  color: #b8b8bc;
+  margin: 0 0 28px 0;
+  line-height: 1.6;
 }
 
 .aerox-promo-visual {
-  min-height: 200px;
+  min-height: 220px;
   overflow: hidden;
 }
 
@@ -922,6 +989,11 @@ h6 {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.75s var(--ease-luxury);
+}
+
+.aerox-promo-card:hover .aerox-promo-img {
+  transform: scale(1.06);
 }
 
 /* =====================================================
@@ -929,8 +1001,8 @@ h6 {
    ===================================================== */
 .aerox-trust {
   background-color: var(--white);
-  border-top: 1px solid #efede8;
-  padding: 34px 0;
+  border-top: 1px solid var(--border);
+  padding: 52px 0;
 }
 
 .aerox-trust-grid {
@@ -943,9 +1015,9 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  padding: 10px 18px;
-  border-right: 1px solid #e7e4de;
+  gap: 15px;
+  padding: 12px 22px;
+  border-right: 1px solid var(--border);
 }
 
 .aerox-trust-item:last-child {
@@ -953,25 +1025,32 @@ h6 {
 }
 
 .aerox-trust-icon {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: color 0.25s ease;
+}
+
+.aerox-trust-item:hover .aerox-trust-icon {
+  color: var(--gold);
 }
 
 .aerox-trust-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
 }
 
 .aerox-trust-title {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   color: var(--text);
-  margin: 0 0 2px 0;
+  margin: 0 0 3px 0;
 }
 
 .aerox-trust-desc {
@@ -981,44 +1060,47 @@ h6 {
 }
 
 /* =====================================================
-   DARK FOOTER (#111418)
+   DARK FOOTER (#0B0B0C)
    ===================================================== */
 .site-footer {
-  background-color: var(--dark);
+  background-color: var(--black);
   color: var(--white);
-  padding: 52px 28px 26px 28px;
+  padding: 76px 32px 32px 32px;
+  border-top: 1px solid rgba(201, 169, 106, 0.22);
 }
 
 .footer-grid {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr 0.85fr 0.95fr 1.45fr;
-  gap: 32px;
+  grid-template-columns: 1.3fr 0.85fr 0.85fr 0.95fr 1.45fr;
+  gap: 36px;
   align-items: start;
 }
 
 .footer-brand {
   font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 4px;
+  font-weight: 600;
+  letter-spacing: 5.5px;
   color: var(--white);
-  margin: 0 0 4px 0;
+  margin: 0 0 5px 0;
 }
 
 .footer-brand-sub {
-  font-size: 8.5px;
-  letter-spacing: 2.6px;
+  font-size: 8px;
+  letter-spacing: 3.4px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.6);
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .footer-heading {
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 600;
-  margin: 0 0 14px 0;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  margin: 0 0 18px 0;
   color: var(--white);
 }
 
@@ -1028,18 +1110,18 @@ h6 {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 11px;
   font-size: 13px;
-  color: #a9adb3;
+  color: #9b9ba1;
 }
 
 .footer-list li {
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .footer-list li:hover {
-  color: var(--tan);
+  color: var(--gold);
 }
 
 .footer-socials {
@@ -1050,32 +1132,36 @@ h6 {
 }
 
 .footer-social-link {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-none);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .footer-social-link:hover {
-  border-color: var(--tan);
-  background-color: var(--tan);
-  color: var(--dark);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .footer-newsletter-form {
   display: flex;
   align-items: stretch;
-  margin-top: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-none);
   overflow: hidden;
   background-color: transparent;
+  transition: border-color 0.25s ease;
+}
+
+.footer-newsletter-form:focus-within {
+  border-color: var(--gold);
 }
 
 .footer-newsletter-form input {
@@ -1085,72 +1171,81 @@ h6 {
   outline: none;
   background: transparent;
   color: var(--white);
-  padding: 10px 12px;
+  padding: 12px 14px;
   font-size: 13px;
 }
 
 .footer-newsletter-form input::placeholder {
-  color: #8f949b;
+  color: #7c7c82;
 }
 
 .footer-newsletter-form button {
-  background-color: var(--tan);
-  color: var(--dark);
+  background-color: var(--gold);
+  color: var(--black);
   border: none;
-  padding: 0 18px;
+  padding: 0 20px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.25s ease;
 }
 
 .footer-newsletter-form button:hover {
-  background-color: var(--tan-hover);
+  background-color: var(--gold-hover);
 }
 
 .footer-bottom {
-  max-width: 1200px;
-  margin: 38px auto 0 auto;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 1220px;
+  margin: 54px auto 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 12px;
-  color: #8f949b;
+  font-size: 11.5px;
+  letter-spacing: 0.4px;
+  color: #7c7c82;
 }
 
 /* =====================================================
    COLLECTION / CATALOG VIEW
    ===================================================== */
 .collection-container {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 40px 28px 0 28px;
+  padding: 56px 32px 0 32px;
 }
 
 .collection-heading-bar {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
 .category-pills {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 26px;
+  margin-bottom: 30px;
   flex-wrap: wrap;
 }
 
 .category-pill-btn {
-  padding: 9px 22px;
-  border-radius: 999px;
+  padding: 10px 22px;
+  border-radius: var(--radius-none);
   font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
   cursor: pointer;
-  font-size: 13.5px;
-  transition: all 0.2s ease;
+  font-size: 11.5px;
+  transition: all 0.25s ease;
+}
+
+.category-pill-btn:hover {
+  border-color: var(--gold) !important;
+  color: var(--gold-hover) !important;
 }
 
 .sort-toolbar {
@@ -1159,7 +1254,7 @@ h6 {
   align-items: center;
   padding: 14px 0 20px 0;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
+  margin-bottom: 32px;
   flex-wrap: wrap;
   gap: 14px;
 }
@@ -1180,34 +1275,35 @@ h6 {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .product-grid.wide {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
+  gap: 28px;
 }
 
 .catalog-card {
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-none);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury),
+    border-color 0.3s ease;
 }
 
 .catalog-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--tan);
+  border-color: var(--gold);
 }
 
 .product-card-img-box {
   position: relative;
-  height: 280px;
-  background-color: #efede8;
+  height: 290px;
+  background-color: #ece8df;
   cursor: pointer;
   overflow: hidden;
 }
@@ -1217,15 +1313,15 @@ h6 {
 }
 
 .product-card-img-box img {
-  transition: transform 0.4s ease;
+  transition: transform 0.7s var(--ease-luxury);
 }
 
 .catalog-card:hover .product-card-img-box img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .product-card-body {
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1233,47 +1329,47 @@ h6 {
 
 .product-card-title {
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 8px 0;
   color: var(--text);
   cursor: pointer;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .product-card-title:hover {
-  color: var(--tan-hover);
+  color: var(--gold-hover);
 }
 
 /* =====================================================
    PRODUCT DETAIL VIEW
    ===================================================== */
 .pdp-container {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 32px 28px 52px 28px;
-  background-color: var(--bg);
+  padding: 40px 32px 64px 32px;
+  background-color: var(--ivory);
   color: var(--text);
 }
 
 .pdp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 28px;
+  gap: 32px;
   align-items: start;
 }
 
 .pdp-left-sticky {
   position: sticky;
-  top: 90px;
+  top: 94px;
 }
 
 .pdp-main-img-box {
   background-color: var(--white);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-none);
   overflow: hidden;
   position: relative;
   border: 1px solid var(--border);
-  height: 520px;
+  height: 540px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1282,13 +1378,13 @@ h6 {
 .pdp-gallery-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .pdp-gallery-card {
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-none);
   overflow: hidden;
   position: relative;
   display: flex;
@@ -1297,8 +1393,8 @@ h6 {
 
 .pdp-info-sticky {
   position: sticky;
-  top: 90px;
-  padding-left: 6px;
+  top: 94px;
+  padding-left: 8px;
 }
 
 .pdp-size-grid {
@@ -1310,24 +1406,25 @@ h6 {
 .pdp-add-btn {
   width: 100%;
   max-width: 380px;
-  background-color: var(--dark);
+  background-color: var(--black);
   color: var(--white);
-  border: 1px solid var(--dark);
-  padding: 14px 24px;
-  font-size: 13px;
+  border: 1px solid var(--black);
+  padding: 15px 26px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 1.8px;
   cursor: pointer;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   text-transform: uppercase;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  border-radius: var(--radius-none);
+  transition: background-color 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury),
+    color 0.3s var(--ease-luxury);
 }
 
 .pdp-add-btn:hover {
-  background-color: var(--tan);
-  border-color: var(--tan);
-  color: var(--dark);
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
 }
 
 .pdp-pincode-form {
@@ -1337,7 +1434,7 @@ h6 {
   background-color: var(--white);
   max-width: 280px;
   padding: 10px 14px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
 }
 
 .pdp-accordions-row {
@@ -1347,29 +1444,29 @@ h6 {
 }
 
 .pdp-recommended-section {
-  background-color: #f3f1ed;
+  background-color: var(--ivory-soft);
   border-top: 1px solid var(--border);
-  padding: 48px 28px 54px 28px;
+  padding: 64px 32px 68px 32px;
 }
 
 .pdp-recommended-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
 }
 
 .pdp-rec-img-box {
   position: relative;
-  height: 230px;
-  background-color: #efede8;
-  border-radius: var(--radius-md);
+  height: 240px;
+  background-color: #ece8df;
+  border-radius: var(--radius-none);
   overflow: hidden;
 }
 
 .pdp-trust-strip {
   background-color: var(--white);
   border-top: 1px solid var(--border);
-  padding: 30px 28px;
+  padding: 36px 32px;
 }
 
 .pdp-trust-grid {
@@ -1396,16 +1493,18 @@ h6 {
    ADMIN DASHBOARD
    ===================================================== */
 .admin-container {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 0 24px 56px 24px;
+  max-width: 1120px;
+  margin: 48px auto;
+  padding: 0 24px 64px 24px;
 }
 
 .admin-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
   gap: 15px;
   flex-wrap: wrap;
 }
@@ -1433,7 +1532,7 @@ h6 {
   color: var(--text);
   height: 100vh;
   height: 100dvh;
-  padding: 24px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--border);
@@ -1449,7 +1548,7 @@ h6 {
   color: var(--text);
   height: 100vh;
   height: 100dvh;
-  padding: 28px 26px;
+  padding: 30px 26px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -1485,21 +1584,21 @@ h6 {
   width: 100%;
   background-color: var(--white);
   color: var(--text);
-  padding: 20px 28px;
-  box-shadow: 0 -6px 24px rgba(17, 20, 24, 0.14);
+  padding: 22px 32px;
+  box-shadow: 0 -8px 28px rgba(11, 11, 12, 0.12);
   z-index: 999;
   box-sizing: border-box;
-  border-top: 2px solid var(--tan);
+  border-top: 1px solid var(--gold);
 }
 
 .cookie-banner-inner {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 .cookie-banner-text {
@@ -1519,7 +1618,7 @@ h6 {
    ===================================================== */
 @media (max-width: 1024px) {
   .nav-links {
-    gap: 20px;
+    gap: 22px;
   }
 
   .footer-grid {
@@ -1535,7 +1634,7 @@ h6 {
   .main-navbar-inner {
     grid-template-columns: auto auto;
     justify-content: space-between;
-    padding: 12px 18px;
+    padding: 13px 18px;
     gap: 12px;
   }
 
@@ -1549,9 +1648,9 @@ h6 {
 
   .aerox-hero-inner {
     grid-template-columns: 1fr;
-    padding: 40px 20px 72px 20px;
+    padding: 52px 20px 80px 20px;
     min-height: auto;
-    gap: 28px;
+    gap: 32px;
   }
 
   .aerox-hero-visual {
@@ -1567,7 +1666,7 @@ h6 {
   .aerox-bestsellers-grid,
   .pdp-recommended-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
   }
 
   .aerox-promos-grid {
@@ -1576,7 +1675,7 @@ h6 {
 
   .aerox-trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 0;
+    gap: 14px 0;
   }
 
   .aerox-trust-item {
@@ -1585,13 +1684,13 @@ h6 {
   }
 
   .pdp-container {
-    padding: 20px 18px 36px 18px;
+    padding: 24px 18px 40px 18px;
   }
 
   .pdp-grid {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
 
   .pdp-left-sticky,
@@ -1643,11 +1742,11 @@ h6 {
   }
 
   .aerox-container {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .aerox-categories {
-    padding: 30px 0 24px 0;
+    padding: 42px 0 38px 0;
   }
 
   .aerox-categories-track {
@@ -1665,23 +1764,24 @@ h6 {
   }
 
   .aerox-cat-item {
-    flex: 0 0 88px;
+    flex: 0 0 92px;
     scroll-snap-align: start;
   }
 
   .aerox-cat-circle {
-    width: 68px;
-    height: 68px;
-    margin-bottom: 9px;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 10px;
   }
 
   .aerox-cat-circle svg {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 
   .aerox-cat-name {
-    font-size: 13px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
   }
 
   .aerox-cat-link {
@@ -1689,7 +1789,12 @@ h6 {
   }
 
   .aerox-section {
-    padding: 42px 0 34px 0;
+    padding: 58px 0 50px 0;
+  }
+
+  .aerox-section-header {
+    margin-bottom: 28px;
+    padding-bottom: 14px;
   }
 
   .aerox-bestsellers-grid,
@@ -1697,20 +1802,24 @@ h6 {
   .product-grid.wide,
   .pdp-recommended-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
 
   .aerox-home-card-media {
-    aspect-ratio: 1 / 1.08;
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .aerox-home-card-title {
+    font-size: 13px;
   }
 
   .product-card-img-box,
   .product-grid.wide .product-card-img-box {
-    height: 180px;
+    height: 185px;
   }
 
   .aerox-promos {
-    padding: 6px 0 40px 0;
+    padding: 6px 0 58px 0;
   }
 
   .aerox-promo-card {
@@ -1719,26 +1828,26 @@ h6 {
   }
 
   .aerox-promo-copy {
-    padding: 26px 22px;
+    padding: 32px 24px;
   }
 
   .aerox-promo-visual {
-    min-height: 155px;
+    min-height: 165px;
   }
 
   .aerox-trust {
-    padding: 24px 0;
+    padding: 34px 0;
   }
 
   .aerox-trust-item {
     flex-direction: column;
     text-align: center;
-    padding: 8px 6px;
-    gap: 6px;
+    padding: 10px 6px;
+    gap: 8px;
   }
 
   .collection-container {
-    padding: 24px 16px 0 16px;
+    padding: 32px 18px 0 18px;
   }
 
   .grid-view-toggles {
@@ -1746,12 +1855,12 @@ h6 {
   }
 
   .site-footer {
-    padding: 40px 20px 24px 20px;
+    padding: 52px 20px 26px 20px;
   }
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
+    gap: 28px 18px;
   }
 
   .footer-span-full {
@@ -1773,8 +1882,8 @@ h6 {
 
 @media (max-width: 520px) {
   .nav-brand {
-    font-size: 20px;
-    letter-spacing: 3px;
+    font-size: 19px;
+    letter-spacing: 4px;
   }
 
   .nav-brand-sub {
@@ -1791,8 +1900,9 @@ h6 {
   }
 
   .nav-admin-btn {
-    padding: 5px 8px;
-    font-size: 11px;
+    padding: 6px 9px;
+    font-size: 10.5px;
+    letter-spacing: 1px;
   }
 
   .nav-admin-label-full {

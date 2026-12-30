@@ -493,7 +493,7 @@ function BestSellersSection({
                       <HeartIcon
                         filled={isWishlisted}
                         size="16px"
-                        stroke={isWishlisted ? '#ff4d6d' : '#161616'}
+                        stroke={isWishlisted ? '#ff4d6d' : '#171717'}
                       />
                     </button>
                   </div>
