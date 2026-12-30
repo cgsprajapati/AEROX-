@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import HomeShowcase, { ProductImage } from './components/HomeShowcase';
 
@@ -16,6 +16,32 @@ const HeartIcon = ({ filled = false, size = '1.2em', stroke = '#ffffff' }) => (
     <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z" />
   </svg>
 );
+
+// 3D tilt for product cards (mouse only, no extra library)
+const handleCardTilt = (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const card = e.currentTarget;
+  const r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  card.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
+};
+const resetCardTilt = (e) => {
+  e.currentTarget.style.transform = '';
+};
+
+const card3dCss = `
+.catalog-card { transition: transform .2s ease, box-shadow .3s ease; transform-style: preserve-3d; }
+.catalog-card .product-card-img-box { transition: transform .3s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .catalog-card:hover { box-shadow: 0 24px 40px rgba(11,11,12,.16); }
+  .catalog-card:hover .product-card-img-box { transform: translateZ(35px) translateY(-4px); box-shadow: 0 16px 28px rgba(11,11,12,.22); }
+}
+.catalog-card:active .product-card-img-box { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card, .catalog-card .product-card-img-box { transform: none !important; transition: none; }
+}
+`;
 
 // Fallback catalog matching the local database structure (used only if backend API is unreachable)
 const defaultCatalog = [
@@ -575,16 +601,6 @@ function App() {
             <button
               type="button"
               className="nav-link-btn"
-              onClick={() => {
-                setTrackedOrders(null);
-                setIsTrackModalOpen(true);
-              }}
-            >
-              Track Order
-            </button>
-            <button
-              type="button"
-              className="nav-link-btn"
               onClick={() => setIsHelpModalOpen(true)}
             >
               Contact
@@ -595,6 +611,20 @@ function App() {
           <div className="nav-actions">
             {viewMode === 'store' && (
               <>
+                <button
+                  type="button"
+                  className="nav-icon-btn"
+                  onClick={() => { setTrackedOrders(null); setIsTrackModalOpen(true); }}
+                  title="Track Order"
+                  aria-label="Track Order"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 5h12v11H2zM14 9h4l4 4v3h-8" />
+                    <circle cx="6" cy="18" r="2" />
+                    <circle cx="17.5" cy="18" r="2" />
+                  </svg>
+                </button>
+
                 <button
                   type="button"
                   className="nav-icon-btn"
@@ -789,16 +819,6 @@ function App() {
           onClick={() => scrollToHomeSection('categories-section')}
         >
           Categories
-        </button>
-        <button
-          type="button"
-          className="nav-link-btn"
-          onClick={() => {
-            setTrackedOrders(null);
-            setIsTrackModalOpen(true);
-          }}
-        >
-          Track Order
         </button>
         <button
           type="button"
@@ -1358,13 +1378,9 @@ function App() {
                 )}
               </div>
 
+              <style>{card3dCss}</style>
               <div className="sort-toolbar">
-                <span className="collection-count">
-                  Showing <strong>{filteredProducts.length}</strong>{' '}
-                  {filteredProducts.length === 1 ? 'product' : 'products'}
-                </span>
-
-                <div className="sort-controls">
+                <div className="sort-controls" style={{ width: '100%', justifyContent: 'space-between' }}>
                   <div className="sort-select-wrap">
                     <label htmlFor="catalog-sort" className="sort-label">
                       Sort by
@@ -1453,7 +1469,7 @@ function App() {
                     const isWishlisted = wishlist.some((item) => item._id === product._id);
 
                     return (
-                      <article key={product._id} className="catalog-card">
+                      <article key={product._id} className="catalog-card" onPointerMove={handleCardTilt} onPointerLeave={resetCardTilt}>
                         <div
                           className="product-card-img-box"
                           onClick={() => openProductDetail(product)}
@@ -2265,4 +2281,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;``
