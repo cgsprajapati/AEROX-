@@ -1308,9 +1308,9 @@ function App() {
           ) : (
             /* --- FULL COLLECTION / CATALOG VIEW --- */
             <div className="collection-container">
-              <div className="collection-heading-bar">
-                <span className="aerox-eyebrow">AEROX CATALOG</span>
-                <h2 className="aerox-section-title">
+              <header className="collection-heading-bar">
+                <span className="aerox-eyebrow collection-eyebrow">AEROX CATALOG</span>
+                <h2 className="aerox-section-title collection-title">
                   {selectedSubCategory
                     ? selectedSubCategory
                     : selectedCategory === 'shoes'
@@ -1319,9 +1319,12 @@ function App() {
                     ? 'Apparel'
                     : 'All Products'}
                 </h2>
-              </div>
+                <p className="collection-subtitle">
+                  Curated silhouettes crafted for enduring style and daily ease.
+                </p>
+              </header>
 
-              <div className="category-pills">
+              <div className="category-pills" role="tablist" aria-label="Filter by category">
                 {[
                   { id: 'all', label: 'All Products' },
                   { id: 'shoes', label: 'Shoes' },
@@ -1332,13 +1335,10 @@ function App() {
                     <button
                       key={cat.id}
                       type="button"
-                      className="category-pill-btn"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`category-pill-btn${isActive ? ' is-active' : ''}`}
                       onClick={() => handleCategoryChange(cat.id)}
-                      style={{
-                        border: isActive ? '1px solid #0B0B0C' : '1px solid #d7d3cb',
-                        backgroundColor: isActive ? '#0B0B0C' : '#ffffff',
-                        color: isActive ? '#ffffff' : '#171717'
-                      }}
                     >
                       {cat.label}
                     </button>
@@ -1347,75 +1347,82 @@ function App() {
                 {selectedSubCategory && (
                   <button
                     type="button"
-                    className="category-pill-btn"
+                    className="category-pill-btn is-sub-active"
                     onClick={() => {
                       setSelectedSubCategory('');
                       applyFilters(selectedCategory, searchQuery, sortBy, '');
                     }}
-                    style={{
-                      border: '1px solid #C9A96A',
-                      backgroundColor: 'rgba(184,150,116,0.14)',
-                      color: '#171717'
-                    }}
                   >
-                    {selectedSubCategory} ✕
+                    {selectedSubCategory} <span aria-hidden="true">✕</span>
                   </button>
                 )}
               </div>
 
               <div className="sort-toolbar">
-                <span style={{ color: '#6e6c68', fontSize: '13.5px' }}>
-                  Showing <strong style={{ color: '#171717' }}>{filteredProducts.length}</strong> products
+                <span className="collection-count">
+                  Showing <strong>{filteredProducts.length}</strong>{' '}
+                  {filteredProducts.length === 1 ? 'product' : 'products'}
                 </span>
 
                 <div className="sort-controls">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ fontSize: '13px', color: '#6e6c68' }}>Sort by:</span>
-                    <select
-                      value={sortBy}
-                      onChange={handleSortChange}
-                      style={{
-                        backgroundColor: '#ffffff',
-                        color: '#171717',
-                        border: '1px solid #d7d3cb',
-                        borderRadius: '0px',
-                        padding: '8px 12px',
-                        fontSize: '13px',
-                        fontWeight: 500,
-                        cursor: 'pointer',
-                        outline: 'none'
-                      }}
-                    >
-                      <option value="popular">Popular</option>
-                      <option value="priceLowHigh">Price: Low to High</option>
-                      <option value="priceHighLow">Price: High to Low</option>
-                      <option value="newest">Newest First</option>
-                    </select>
+                  <div className="sort-select-wrap">
+                    <label htmlFor="catalog-sort" className="sort-label">
+                      Sort by
+                    </label>
+                    <div className="sort-select-box">
+                      <select
+                        id="catalog-sort"
+                        className="sort-select"
+                        value={sortBy}
+                        onChange={handleSortChange}
+                      >
+                        <option value="popular">Popular</option>
+                        <option value="priceLowHigh">Price: Low to High</option>
+                        <option value="priceHighLow">Price: High to Low</option>
+                        <option value="newest">Newest First</option>
+                      </select>
+                      <svg
+                        className="sort-select-chevron"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </div>
                   </div>
 
                   <div className="grid-view-toggles">
                     <button
                       type="button"
+                      className={`grid-toggle-btn${gridCols === 2 ? ' is-active' : ''}`}
                       onClick={() => setGridCols(2)}
                       title="2-Column View"
-                      style={{ background: 'none', border: 'none', padding: '4px', cursor: 'pointer', opacity: gridCols === 2 ? 1 : 0.4 }}
+                      aria-label="2-Column View"
                     >
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#171717" strokeWidth="1.5">
+                      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
                         <rect x="2" y="2" width="7" height="16" />
                         <rect x="11" y="2" width="7" height="16" />
                       </svg>
                     </button>
                     <button
                       type="button"
+                      className={`grid-toggle-btn${gridCols !== 2 ? ' is-active' : ''}`}
                       onClick={() => setGridCols(3)}
-                      title="Grid View"
-                      style={{ background: 'none', border: 'none', padding: '4px', cursor: 'pointer', opacity: gridCols === 3 ? 1 : 0.4 }}
+                      title="4-Column View"
+                      aria-label="4-Column View"
                     >
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#171717" strokeWidth="1.5">
-                        <rect x="2" y="2" width="6.5" height="6.5" />
-                        <rect x="11.5" y="2" width="6.5" height="6.5" />
-                        <rect x="2" y="11.5" width="6.5" height="6.5" />
-                        <rect x="11.5" y="11.5" width="6.5" height="6.5" />
+                      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <rect x="1.5" y="2.5" width="3" height="15" />
+                        <rect x="6.1" y="2.5" width="3" height="15" />
+                        <rect x="10.7" y="2.5" width="3" height="15" />
+                        <rect x="15.3" y="2.5" width="3" height="15" />
                       </svg>
                     </button>
                   </div>
@@ -1423,13 +1430,22 @@ function App() {
               </div>
 
               {loading ? (
-                <h3 style={{ textAlign: 'center', color: '#6e6c68', marginTop: '48px', fontWeight: 500 }}>
-                  Loading Products...
-                </h3>
+                <div className="aerox-loading-state">Loading products...</div>
               ) : filteredProducts.length === 0 ? (
-                <h3 style={{ textAlign: 'center', color: '#6e6c68', marginTop: '48px', fontWeight: 500 }}>
-                  No products found matching your selection.
-                </h3>
+                <div className="collection-empty-state">
+                  <p>No products found matching your selection.</p>
+                  <button
+                    type="button"
+                    className="aerox-btn-tan aerox-btn-sm"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedSubCategory('');
+                      handleCategoryChange('all');
+                    }}
+                  >
+                    View All Products
+                  </button>
+                </div>
               ) : (
                 <div className={`product-grid${gridCols === 2 ? ' wide' : ''}`}>
                   {filteredProducts.map((product) => {
@@ -1438,13 +1454,24 @@ function App() {
 
                     return (
                       <article key={product._id} className="catalog-card">
-                        <div className="product-card-img-box" onClick={() => openProductDetail(product)}>
+                        <div
+                          className="product-card-img-box"
+                          onClick={() => openProductDetail(product)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openProductDetail(product);
+                            }
+                          }}
+                        >
                           <ProductImage
                             src={product.images && product.images[0]}
                             alt={product.name}
                             placeholderLabel={product.subCategory || 'Item'}
                             variant="light"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                            className="catalog-card-img"
                           />
 
                           <button
@@ -1454,7 +1481,11 @@ function App() {
                               e.stopPropagation();
                               toggleWishlist(product);
                             }}
-                            aria-label="Toggle wishlist"
+                            aria-label={
+                              isWishlisted
+                                ? `Remove ${product.name} from wishlist`
+                                : `Add ${product.name} to wishlist`
+                            }
                           >
                             <HeartIcon
                               filled={isWishlisted}
@@ -1465,14 +1496,14 @@ function App() {
                         </div>
 
                         <div className="product-card-body">
-                          <span className="aerox-home-card-meta" style={{ marginBottom: '4px' }}>
+                          <span className="aerox-home-card-meta catalog-card-meta">
                             {product.brand} · {product.subCategory}
                           </span>
                           <h3 className="product-card-title" onClick={() => openProductDetail(product)}>
                             {product.name}
                           </h3>
 
-                          <div className="aerox-home-card-price-row" style={{ marginBottom: '10px' }}>
+                          <div className="aerox-home-card-price-row catalog-price-row">
                             <span className="aerox-home-card-price">
                               ₹{Number(product.price).toLocaleString('en-IN')}
                             </span>
@@ -1483,11 +1514,9 @@ function App() {
                             )}
                           </div>
 
-                          <div style={{ marginBottom: '12px' }}>
-                            <span style={{ color: '#6e6c68', fontSize: '11px', display: 'block', marginBottom: '5px' }}>
-                              India Size:
-                            </span>
-                            <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+                          <div className="catalog-size-block">
+                            <span className="catalog-size-label">India Size</span>
+                            <div className="catalog-size-row">
                               {product.sizes &&
                                 product.sizes.map((size) => {
                                   const isSelected = currentSelectedSize === size;
@@ -1495,17 +1524,8 @@ function App() {
                                     <button
                                       key={size}
                                       type="button"
+                                      className={`catalog-size-btn${isSelected ? ' is-selected' : ''}`}
                                       onClick={() => handleSelectSize(product._id, size)}
-                                      style={{
-                                        border: isSelected ? '1.5px solid #0B0B0C' : '1px solid #d7d3cb',
-                                        backgroundColor: isSelected ? '#0B0B0C' : '#F8F5EF',
-                                        color: isSelected ? '#ffffff' : '#171717',
-                                        padding: '3px 8px',
-                                        borderRadius: '0px',
-                                        fontSize: '11px',
-                                        fontWeight: 600,
-                                        cursor: 'pointer'
-                                      }}
                                     >
                                       {size}
                                     </button>
@@ -1516,21 +1536,8 @@ function App() {
 
                           <button
                             type="button"
+                            className="catalog-add-btn"
                             onClick={() => handleAddToCart(product)}
-                            style={{
-                              marginTop: 'auto',
-                              backgroundColor: '#0B0B0C',
-                              color: '#ffffff',
-                              border: 'none',
-                              padding: '10px',
-                              borderRadius: '0px',
-                              cursor: 'pointer',
-                              width: '100%',
-                              fontWeight: 600,
-                              fontSize: '12px',
-                              letterSpacing: '0.6px',
-                              textTransform: 'uppercase'
-                            }}
                           >
                             Add to Cart
                           </button>
