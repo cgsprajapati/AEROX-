@@ -1,15 +1,18 @@
 {
   "files": {
     "main.css": "/AEROX-/static/css/main.67575912.css",
-    "main.js": "/AEROX-/static/js/main.7dcc35c4.js",
+    "main.js": "/AEROX-/static/js/main.bd37f97a.js",
     "static/js/453.902e45c5.chunk.js": "/AEROX-/static/js/453.902e45c5.chunk.js",
+    "static/media/hero.jpg": "/AEROX-/static/media/hero.8fff00d7ae87cf45240b.jpg",
+    "static/media/hero-2.jpg": "/AEROX-/static/media/hero-2.61fd293bf4a76e2ae217.jpg",
+    "static/media/hero-3.jpg": "/AEROX-/static/media/hero-3.0b6bdb0f151c4bc4f0aa.jpg",
     "index.html": "/AEROX-/index.html",
     "main.67575912.css.map": "/AEROX-/static/css/main.67575912.css.map",
-    "main.7dcc35c4.js.map": "/AEROX-/static/js/main.7dcc35c4.js.map",
+    "main.bd37f97a.js.map": "/AEROX-/static/js/main.bd37f97a.js.map",
     "453.902e45c5.chunk.js.map": "/AEROX-/static/js/453.902e45c5.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.67575912.css",
-    "static/js/main.7dcc35c4.js"
+    "static/js/main.bd37f97a.js"
   ]
 }
