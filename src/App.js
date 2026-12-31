@@ -3,13 +3,13 @@ import axios from 'axios';
 import HomeShowcase, { ProductImage } from './components/HomeShowcase';
 
 // Wishlist heart icon (SVG) — preserved for cards, navbar, and product details
-const HeartIcon = ({ filled = false, size = '1.2em', stroke = '#ffffff' }) => (
+const HeartIcon = ({ filled = false, size = '1.2em', stroke = '#FAFAFA' }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
-    fill={filled ? '#ff4d6d' : 'none'}
-    stroke={filled ? '#ff4d6d' : stroke}
+    fill={filled ? '#D1D1D1' : 'none'}
+    stroke={filled ? '#D1D1D1' : stroke}
     strokeWidth="2"
     style={{ verticalAlign: 'middle' }}
   >
@@ -34,14 +34,16 @@ const card3dCss = `
 .catalog-card { transition: transform .2s ease, box-shadow .3s ease; transform-style: preserve-3d; }
 .catalog-card .product-card-img-box { transition: transform .3s ease, box-shadow .3s ease; }
 @media (hover: hover) {
-  .catalog-card:hover { box-shadow: 0 24px 40px rgba(11,11,12,.16); }
-  .catalog-card:hover .product-card-img-box { transform: translateZ(35px) translateY(-4px); box-shadow: 0 16px 28px rgba(11,11,12,.22); }
+  .catalog-card:hover { box-shadow: 0 24px 40px rgba(34, 34, 34, .16); }
+  .catalog-card:hover .product-card-img-box { transform: translateZ(35px) translateY(-4px); box-shadow: 0 16px 28px rgba(34, 34, 34, .22); }
 }
 .catalog-card:active .product-card-img-box { transform: scale(.98); }
 @media (prefers-reduced-motion: reduce) {
   .catalog-card, .catalog-card .product-card-img-box { transform: none !important; transition: none; }
 }
 `;
+
+const publicSrc = (src = '') => (src.startsWith('/') ? `${process.env.PUBLIC_URL}${src}` : src);
 
 // Fallback catalog matching the local database structure (used only if backend API is unreachable)
 const defaultCatalog = [
@@ -70,6 +72,29 @@ const defaultCatalog = [
 
 const API_BASE = 'http://localhost:8000';
 
+// DEMO accessories: shown only on your laptop (npm start), never on the live site.
+const ICONS = {
+  Watches: '<circle cx="50" cy="50" r="20"/><path d="M40 33l3-17h14l3 17M40 67l3 17h14l3-17M50 38v12l8 5"/>',
+  Sunglasses: '<path d="M14 42h30v10a13 13 0 01-26 0zM56 42h30l-4 10a13 13 0 01-26 0zM44 45q6-4 12 0"/>',
+  Caps: '<path d="M22 60a26 26 0 0152 0zM74 60q14 0 14 8H40l-18-8"/>',
+  Perfumes: '<path d="M32 40h36v42H32zM42 40V28h16v12M38 18h24v10H38z"/>',
+  Belts: '<path d="M8 42h84v16H8zM38 36h24v28H38zM50 50h12"/>',
+  Bracelets: '<ellipse cx="50" cy="50" rx="32" ry="22"/><ellipse cx="50" cy="50" rx="24" ry="15"/>'
+};
+const demoImage = (type) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#D1D1D1" stroke-width="2"><rect width="100" height="100" fill="#222222" stroke="none"/>${ICONS[type]}</svg>`)}`;
+const demoAccessories = [
+  ['Watches', 'Royal Blue Steel Watch', 1499], ['Watches', 'Rose Gold Classic Watch', 1699],
+  ['Sunglasses', 'Black Square Sunglasses', 699],
+  ['Caps', 'Black Suede Cap', 399], ['Caps', 'Washed Denim Cap', 349],
+  ['Perfumes', 'Noir Perfume 60ml', 899], ['Perfumes', 'Studded Black Perfume 50ml', 799],
+  ['Belts', 'Black Check Belt', 599], ['Belts', 'Classic Black Leather Belt', 549],
+  ['Bracelets', 'Silver Chain Bracelet', 449]
+].map(([subCategory, name, price], i) => ({
+  _id: `demo-${i}`, name: `AEROX ${name} (Demo)`, brand: 'AEROX', mainCategory: 'accessories', subCategory,
+  price, mrp: price * 2, sizes: ['Free'], images: [demoImage(subCategory)], isFeatured: false
+}));
+const withDemo = (list) => (process.env.NODE_ENV === 'development' ? [...list, ...demoAccessories] : list);
+
 const normalizeProduct = (raw) => {
   const catLower = (raw.mainCategory || '').toLowerCase();
   let mainCategory = catLower;
@@ -89,10 +114,10 @@ const normalizeProduct = (raw) => {
 };
 
 const colorVariants = [
-  { name: 'Original Edition', swatch: '#e5e0d8', filter: 'none' },
-  { name: 'Midnight Black', swatch: '#171717', filter: 'grayscale(90%) brightness(0.75) contrast(1.18)' },
-  { name: 'Slate Charcoal', swatch: '#3d4147', filter: 'grayscale(40%) brightness(0.86)' },
-  { name: 'Warm Sand', swatch: '#C9A96A', filter: 'sepia(35%) brightness(1.02) contrast(0.98)' }
+  { name: 'Original Edition', swatch: '#D1D1D1', filter: 'none' },
+  { name: 'Midnight Black', swatch: '#222222', filter: 'grayscale(90%) brightness(0.75) contrast(1.18)' },
+  { name: 'Slate Charcoal', swatch: '#222222', filter: 'grayscale(40%) brightness(0.86)' },
+  { name: 'Warm Sand', swatch: '#D1D1D1', filter: 'sepia(35%) brightness(1.02) contrast(0.98)' }
 ];
 
 const allShoeSizes = ['6', '6.5', '7', '8', '9', '10', '11', '12'];
@@ -230,15 +255,16 @@ function App() {
       .then((res) => {
         if (!isMounted) return;
         const dbItems = Array.isArray(res.data) ? res.data.map(normalizeProduct) : [];
-        const finalCatalog = dbItems.length > 0 ? dbItems : defaultCatalog;
-        setProducts(finalCatalog);
+        const finalCatalog = [...(dbItems.length > 0 ? dbItems : defaultCatalog)];
+        setProducts(withDemo(finalCatalog));
         setFilteredProducts(computeFiltered(finalCatalog, 'all', '', '', 'popular'));
         setLoading(false);
       })
       .catch(() => {
         if (!isMounted) return;
-        setProducts(defaultCatalog);
-        setFilteredProducts(computeFiltered(defaultCatalog, 'all', '', '', 'popular'));
+        const offlineCatalog = [...defaultCatalog];
+        setProducts(withDemo(offlineCatalog));
+        setFilteredProducts(computeFiltered(offlineCatalog, 'all', '', '', 'popular'));
         setLoading(false);
       });
 
@@ -278,9 +304,12 @@ function App() {
     }, 80);
   };
 
+  const [pdpImg, setPdpImg] = useState(0);
+
   const openProductDetail = (product) => {
     setViewMode('store');
     setSelectedProduct(product);
+    setPdpImg(0);
     setSelectedColorIdx(0);
     setDetailSize(selectedSizes[product._id] || (product.sizes && product.sizes[0]) || '');
     setDetailQty(1);
@@ -566,7 +595,7 @@ function App() {
 
   return (
     <div className="aerox-app">
-      {/* DARK HEADER (#0B0B0C) */}
+      {/* DARK HEADER (#222222) */}
       <header className="main-navbar">
         <div className="main-navbar-inner">
           {/* Logo left */}
@@ -611,20 +640,6 @@ function App() {
           <div className="nav-actions">
             {viewMode === 'store' && (
               <>
-                <button
-                  type="button"
-                  className="nav-icon-btn"
-                  onClick={() => { setTrackedOrders(null); setIsTrackModalOpen(true); }}
-                  title="Track Order"
-                  aria-label="Track Order"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2 5h12v11H2zM14 9h4l4 4v3h-8" />
-                    <circle cx="6" cy="18" r="2" />
-                    <circle cx="17.5" cy="18" r="2" />
-                  </svg>
-                </button>
-
                 <button
                   type="button"
                   className="nav-icon-btn"
@@ -710,6 +725,20 @@ function App() {
                   </svg>
                   {totalCartQty > 0 && <span className="nav-badge">{totalCartQty}</span>}
                 </button>
+
+                <button
+                  type="button"
+                  className="nav-icon-btn"
+                  onClick={() => { setTrackedOrders(null); setIsTrackModalOpen(true); }}
+                  title="Track Order"
+                  aria-label="Track Order"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 5h12v11H2zM14 9h4l4 4v3h-8" />
+                    <circle cx="6" cy="18" r="2" />
+                    <circle cx="17.5" cy="18" r="2" />
+                  </svg>
+                </button>
               </>
             )}
 
@@ -718,9 +747,9 @@ function App() {
               className="nav-admin-btn"
               onClick={() => handleSwitchView(viewMode === 'store' ? 'admin' : 'store')}
               style={{
-                backgroundColor: viewMode === 'admin' ? '#C9A96A' : 'transparent',
-                border: viewMode === 'admin' ? '1px solid #C9A96A' : '1px solid rgba(255,255,255,0.28)',
-                color: viewMode === 'admin' ? '#0B0B0C' : '#FFFFFF'
+                backgroundColor: viewMode === 'admin' ? '#D1D1D1' : 'transparent',
+                border: viewMode === 'admin' ? '1px solid #D1D1D1' : '1px solid rgba(250, 250, 250, 0.28)',
+                color: viewMode === 'admin' ? '#222222' : '#D1D1D1'
               }}
             >
               <span className="nav-admin-label-full">
@@ -742,7 +771,7 @@ function App() {
                 height="16"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="rgba(255,255,255,0.65)"
+                stroke="rgba(250, 250, 250, 0.65)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -769,7 +798,7 @@ function App() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#c5c7ca',
+                    color: '#D1D1D1',
                     cursor: 'pointer',
                     fontSize: '14px'
                   }}
@@ -784,7 +813,7 @@ function App() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#ffffff',
+                  color: '#FAFAFA',
                   cursor: 'pointer',
                   fontSize: '16px',
                   padding: '0 4px'
@@ -841,15 +870,9 @@ function App() {
             const activeColor = colorVariants[selectedColorIdx] || colorVariants[0];
             const firstImg = selectedProduct.images && selectedProduct.images[0];
 
-            const centerStackViews = [
-              { src: selectedProduct.images?.[1] || firstImg, transform: 'perspective(950px) rotateY(-10deg) rotateX(2deg) scale(1.03)', objectFit: 'cover', height: '450px' },
-              { src: selectedProduct.images?.[2] || firstImg, transform: 'rotate(-6deg) scale(1.08)', objectFit: 'cover', height: '420px' },
-              { src: selectedProduct.images?.[3] || firstImg, transform: 'scaleX(-1)', objectFit: 'contain', height: '420px' },
-              { src: selectedProduct.images?.[4] || firstImg, transform: 'scale(1.18) translateY(-2%)', objectFit: 'cover', height: '440px' }
-            ];
 
             return (
-              <div style={{ backgroundColor: '#F8F5EF', color: '#171717', position: 'relative' }}>
+              <div style={{ backgroundColor: '#222222', color: '#FAFAFA', position: 'relative' }}>
                 <div className="pdp-container">
                   <button
                     type="button"
@@ -857,7 +880,7 @@ function App() {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#171717',
+                      color: '#FAFAFA',
                       fontSize: '13.5px',
                       fontWeight: 500,
                       cursor: 'pointer',
@@ -872,25 +895,13 @@ function App() {
                   </button>
 
                   <div className="pdp-grid">
-                    {/* Column 1: Main showcase image */}
-                    <div className="pdp-left-sticky">
-                      <div className="pdp-main-img-box">
-                        <ProductImage
-                          src={firstImg}
-                          alt={selectedProduct.name}
-                          placeholderLabel={selectedProduct.subCategory || 'Product'}
-                          variant="light"
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            display: 'block',
-                            filter: activeColor.filter,
-                            transition: 'filter 0.35s ease'
-                          }}
-                        />
-
-                        <button
+                    {/* Product photos */}
+                    <div className="pdp-photo">
+                      <img
+                        src={publicSrc(selectedProduct.images?.[pdpImg] || firstImg)}
+                        alt={selectedProduct.name}
+                      />
+                      <button
                           type="button"
                           className="aerox-heart-btn"
                           style={{ top: '14px', right: '14px', width: '38px', height: '38px' }}
@@ -900,120 +911,61 @@ function App() {
                         >
                           <HeartIcon
                             filled={wishlist.some((item) => item._id === selectedProduct._id)}
-                            stroke={wishlist.some((item) => item._id === selectedProduct._id) ? '#ff4d6d' : '#171717'}
+                            stroke={wishlist.some((item) => item._id === selectedProduct._id) ? '#D1D1D1' : '#FAFAFA'}
                             size="18px"
                           />
                         </button>
-                      </div>
-                    </div>
-
-                    {/* Column 2: Angle stack */}
-                    <div className="pdp-gallery-stack">
-                      {centerStackViews.map((view, idx) => (
-                        <div
-                          className="pdp-gallery-card"
-                          key={idx}
-                          style={{ height: view.height, alignItems: 'center' }}
-                        >
-                          <ProductImage
-                            src={view.src}
-                            alt={`${selectedProduct.name} angle ${idx + 2}`}
-                            placeholderLabel={`Angle ${idx + 2}`}
-                            variant="light"
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: view.objectFit,
-                              transform: view.transform,
-                              filter: activeColor.filter,
-                              transition: 'filter 0.35s ease',
-                              display: 'block'
-                            }}
-                          />
+                      {(selectedProduct.images?.length || 0) > 1 && (
+                        <div className="pdp-thumbs">
+                          {selectedProduct.images.map((src, i) => (
+                            <button key={src} type="button" className={i === pdpImg ? 'is-active' : ''} onClick={() => setPdpImg(i)} aria-label={`Photo ${i + 1}`}>
+                              <img src={publicSrc(src)} alt="" />
+                            </button>
+                          ))}
                         </div>
-                      ))}
+                      )}
                     </div>
 
-                    {/* Column 3: Details & actions */}
                     <div className="pdp-info-sticky">
-                      <p style={{ margin: '0 0 6px 0', fontSize: '11.5px', color: '#6e6c68', letterSpacing: '1px', textTransform: 'uppercase' }}>
+                      <p style={{ margin: '0 0 6px 0', fontSize: '11.5px', color: '#929292', letterSpacing: '1px', textTransform: 'uppercase' }}>
                         {selectedProduct.brand} · {selectedProduct.subCategory}
                       </p>
 
-                      <h2 style={{ margin: '0 0 12px 0', fontSize: '26px', fontWeight: 700, color: '#171717', lineHeight: 1.2 }}>
+                      <h2 style={{ margin: '0 0 12px 0', fontSize: '26px', fontWeight: 700, color: '#FAFAFA', lineHeight: 1.2 }}>
                         {selectedProduct.name}
                       </h2>
 
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '24px', fontWeight: 700, color: '#171717' }}>
+                        <span style={{ fontSize: '24px', fontWeight: 700, color: '#FAFAFA' }}>
                           ₹{Number(selectedProduct.price).toLocaleString('en-IN')}
                         </span>
                         {selectedProduct.mrp && Number(selectedProduct.mrp) > Number(selectedProduct.price) && (
-                          <span style={{ fontSize: '15px', color: '#8f8d88', textDecoration: 'line-through' }}>
+                          <span style={{ fontSize: '15px', color: '#929292', textDecoration: 'line-through' }}>
                             ₹{Number(selectedProduct.mrp).toLocaleString('en-IN')}
                           </span>
                         )}
                       </div>
 
-                      <p style={{ margin: '0 0 18px 0', fontSize: '12px', color: '#6e6c68' }}>
+                      <p style={{ margin: '0 0 18px 0', fontSize: '12px', color: '#929292' }}>
                         Inclusive of all taxes
                       </p>
-
-                      {/* Color Finish */}
-                      <div style={{ marginBottom: '20px' }}>
-                        <p style={{ margin: '0 0 8px 0', fontSize: '13px', color: '#6e6c68' }}>
-                          Finish: <strong style={{ color: '#171717' }}>{activeColor.name}</strong>
-                        </p>
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                          {colorVariants.map((variant, idx) => {
-                            const isCurrent = selectedColorIdx === idx;
-                            return (
-                              <button
-                                key={variant.name}
-                                type="button"
-                                title={variant.name}
-                                onClick={() => setSelectedColorIdx(idx)}
-                                style={{
-                                  width: '32px',
-                                  height: '32px',
-                                  padding: '2px',
-                                  backgroundColor: '#ffffff',
-                                  border: isCurrent ? '2px solid #171717' : '1px solid #d7d3cb',
-                                  borderRadius: '0px',
-                                  cursor: 'pointer'
-                                }}
-                              >
-                                <span
-                                  style={{
-                                    display: 'block',
-                                    width: '100%',
-                                    height: '100%',
-                                    borderRadius: '2px',
-                                    backgroundColor: variant.swatch
-                                  }}
-                                />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
 
                       {/* India Size */}
                       <div style={{ marginBottom: '20px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '18px', marginBottom: '10px' }}>
-                          <span style={{ fontSize: '13px', fontWeight: 600, color: '#171717' }}>India Size</span>
+                          <span style={{ fontSize: '13px', fontWeight: 600, color: '#FAFAFA' }}>Select Size</span>
                           <button
                             type="button"
                             onClick={() => setIsSizeChartOpen(true)}
-                            style={{ background: 'none', border: 'none', padding: 0, fontSize: '12.5px', color: '#171717', textDecoration: 'underline', cursor: 'pointer' }}
+                            style={{ background: 'none', border: 'none', padding: 0, fontSize: '12.5px', color: '#FAFAFA', textDecoration: 'underline', cursor: 'pointer' }}
                           >
                             Size Chart
                           </button>
                         </div>
 
                         <div className="pdp-size-grid">
-                          {(selectedProduct.mainCategory === 'shoes' ? allShoeSizes : allClothSizes)
-                            .filter((sz) => selectedProduct.mainCategory === 'shoes' || selectedProduct.sizes.includes(sz) || ['S', 'M', 'L', 'XL'].includes(sz))
+                          {(selectedProduct.mainCategory === 'shoes' ? allShoeSizes : selectedProduct.mainCategory === 'accessories' ? selectedProduct.sizes : allClothSizes)
+                            .filter((sz) => selectedProduct.mainCategory !== 'clothing' || selectedProduct.sizes.includes(sz) || ['S', 'M', 'L', 'XL'].includes(sz))
                             .slice(0, 8)
                             .map((size) => {
                               const isAvailable = selectedProduct.sizes.includes(size);
@@ -1027,9 +979,9 @@ function App() {
                                   style={{
                                     height: '38px',
                                     borderRadius: '0px',
-                                    border: isSelected ? '2px solid #0B0B0C' : '1px solid #d7d3cb',
-                                    backgroundColor: !isAvailable ? '#efede8' : isSelected ? '#0B0B0C' : '#ffffff',
-                                    color: !isAvailable ? '#aba8a1' : isSelected ? '#ffffff' : '#171717',
+                                    border: isSelected ? '2px solid #D1D1D1' : '1px solid rgba(209, 209, 209, 0.24)',
+                                    backgroundColor: !isAvailable ? '#222222' : isSelected ? '#222222' : '#222222',
+                                    color: !isAvailable ? '#929292' : isSelected ? '#FAFAFA' : '#FAFAFA',
                                     fontSize: '13px',
                                     fontWeight: isSelected ? 700 : 500,
                                     cursor: isAvailable ? 'pointer' : 'not-allowed',
@@ -1046,7 +998,7 @@ function App() {
                                         left: '-10%',
                                         width: '120%',
                                         height: '1px',
-                                        backgroundColor: '#b9b5ac',
+                                        backgroundColor: '#929292',
                                         transform: 'rotate(28deg)'
                                       }}
                                     />
@@ -1059,22 +1011,22 @@ function App() {
 
                       {/* Quantity */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-                        <span style={{ fontSize: '13px', color: '#6e6c68' }}>Quantity:</span>
+                        <span style={{ fontSize: '13px', color: '#929292' }}>Quantity:</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <button
                             type="button"
                             onClick={() => setDetailQty((prev) => (prev > 1 ? prev - 1 : 1))}
-                            style={{ background: '#ffffff', border: '1px solid #d7d3cb', borderRadius: '0px', width: '32px', height: '32px', fontSize: '17px', color: '#171717', cursor: 'pointer' }}
+                            style={{ background: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', borderRadius: '0px', width: '32px', height: '32px', fontSize: '17px', color: '#FAFAFA', cursor: 'pointer' }}
                           >
                             −
                           </button>
-                          <div style={{ width: '36px', height: '32px', border: '1px solid #d7d3cb', borderRadius: '0px', backgroundColor: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13.5px', fontWeight: 600 }}>
+                          <div style={{ width: '36px', height: '32px', border: '1px solid rgba(209, 209, 209, 0.24)', borderRadius: '0px', backgroundColor: '#222222', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13.5px', fontWeight: 600 }}>
                             {detailQty}
                           </div>
                           <button
                             type="button"
                             onClick={() => setDetailQty((prev) => prev + 1)}
-                            style={{ background: '#ffffff', border: '1px solid #d7d3cb', borderRadius: '0px', width: '32px', height: '32px', fontSize: '17px', color: '#171717', cursor: 'pointer' }}
+                            style={{ background: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', borderRadius: '0px', width: '32px', height: '32px', fontSize: '17px', color: '#FAFAFA', cursor: 'pointer' }}
                           >
                             +
                           </button>
@@ -1087,7 +1039,7 @@ function App() {
 
                       {/* Pincode Check */}
                       <div style={{ marginBottom: '22px' }}>
-                        <p style={{ margin: '0 0 8px 0', fontSize: '13px', color: '#6e6c68' }}>Check pincode for delivery</p>
+                        <p style={{ margin: '0 0 8px 0', fontSize: '13px', color: '#929292' }}>Check pincode for delivery</p>
                         <form className="pdp-pincode-form" onSubmit={handleDetailPincodeCheck}>
                           <input
                             type="text"
@@ -1095,76 +1047,29 @@ function App() {
                             placeholder="Enter Pincode"
                             value={detailPincode}
                             onChange={(e) => setDetailPincode(e.target.value.replace(/\D/g, ''))}
-                            style={{ flex: 1, border: 'none', outline: 'none', fontSize: '13px', color: '#171717', backgroundColor: 'transparent' }}
+                            style={{ flex: 1, border: 'none', outline: 'none', fontSize: '13px', color: '#FAFAFA', backgroundColor: 'transparent' }}
                           />
                           <button
                             type="submit"
-                            style={{ background: 'none', border: 'none', fontSize: '12px', fontWeight: 700, color: '#171717', cursor: 'pointer' }}
+                            style={{ background: 'none', border: 'none', fontSize: '12px', fontWeight: 700, color: '#FAFAFA', cursor: 'pointer' }}
                           >
                             CHECK
                           </button>
                         </form>
                         {detailPincodeStatus && (
-                          <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: '#171717', fontWeight: 500 }}>{detailPincodeStatus}</p>
+                          <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: '#FAFAFA', fontWeight: 500 }}>{detailPincodeStatus}</p>
                         )}
                       </div>
 
                       {/* Accordions */}
-                      <div style={{ borderTop: '1px solid #e6e2dc', paddingTop: '16px' }}>
-                        <div style={{ marginBottom: '12px' }}>
-                          <button
-                            type="button"
-                            onClick={() => setOpenAccordion((prev) => ({ ...prev, styleNote: !prev.styleNote }))}
-                            style={{ background: 'none', border: 'none', padding: 0, fontSize: '14px', color: '#171717', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}
-                          >
-                            <span>Style Note</span>
-                            <span>{openAccordion.styleNote ? '−' : '+'}</span>
-                          </button>
-                          {openAccordion.styleNote && (
-                            <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#6e6c68', lineHeight: 1.6 }}>
-                              The {selectedProduct.name} pairs easily with tailored trousers, relaxed denim, or clean everyday layers.
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="pdp-accordions-row">
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() => setOpenAccordion((prev) => ({ ...prev, productDetails: !prev.productDetails }))}
-                              style={{ background: 'none', border: 'none', padding: 0, fontSize: '14px', color: '#171717', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}
-                            >
-                              <span>Product Details</span>
-                              <span>{openAccordion.productDetails ? '−' : '+'}</span>
-                            </button>
-                            {openAccordion.productDetails && (
-                              <ul style={{ margin: '8px 0 0 0', paddingLeft: '18px', fontSize: '13px', color: '#6e6c68', lineHeight: 1.65 }}>
-                                <li>Brand: {selectedProduct.brand}</li>
-                                <li>Category: {selectedProduct.subCategory}</li>
-                                <li>Country of Origin: India</li>
-                              </ul>
-                            )}
-                          </div>
-
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() => setOpenAccordion((prev) => ({ ...prev, materials: !prev.materials }))}
-                              style={{ background: 'none', border: 'none', padding: 0, fontSize: '14px', color: '#171717', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}
-                            >
-                              <span>Materials</span>
-                              <span>{openAccordion.materials ? '−' : '+'}</span>
-                            </button>
-                            {openAccordion.materials && (
-                              <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#6e6c68', lineHeight: 1.6 }}>
-                                {selectedProduct.mainCategory === 'shoes'
-                                  ? 'Breathable upper, cushioned footbed, and slip-resistant outsole.'
-                                  : 'Combed cotton & structured woven fabric with reinforced stitching.'}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
+                      <details className="pdp-acc" open>
+                        <summary>Description &amp; Fit</summary>
+                        <p>{selectedProduct.description || `${selectedProduct.brand} · ${selectedProduct.subCategory}`}</p>
+                      </details>
+                      <details className="pdp-acc">
+                        <summary>Shipping</summary>
+                        <p>Enter your pincode above to check delivery.</p>
+                      </details>
                     </div>
                   </div>
                 </div>
@@ -1224,7 +1129,7 @@ function App() {
                                   >
                                     <HeartIcon
                                       filled={isRecWishlisted}
-                                      stroke={isRecWishlisted ? '#ff4d6d' : '#171717'}
+                                      stroke={isRecWishlisted ? '#D1D1D1' : '#FAFAFA'}
                                       size="15px"
                                     />
                                   </button>
@@ -1255,16 +1160,16 @@ function App() {
                 <div className="pdp-trust-strip">
                   <div className="pdp-trust-grid">
                     <div>
-                      <strong style={{ fontSize: '15px', color: '#171717', display: 'block' }}>Free Shipping</strong>
-                      <span style={{ fontSize: '12.5px', color: '#6e6c68' }}>Pan-India delivery</span>
+                      <strong style={{ fontSize: '15px', color: '#FAFAFA', display: 'block' }}>Free Shipping</strong>
+                      <span style={{ fontSize: '12.5px', color: '#929292' }}>Pan-India delivery</span>
                     </div>
                     <div>
-                      <strong style={{ fontSize: '15px', color: '#171717', display: 'block' }}>Easy Returns</strong>
-                      <span style={{ fontSize: '12.5px', color: '#6e6c68' }}>Simple size exchange</span>
+                      <strong style={{ fontSize: '15px', color: '#FAFAFA', display: 'block' }}>Easy Returns</strong>
+                      <span style={{ fontSize: '12.5px', color: '#929292' }}>Simple size exchange</span>
                     </div>
                     <div>
-                      <strong style={{ fontSize: '15px', color: '#171717', display: 'block' }}>Secure Payments</strong>
-                      <span style={{ fontSize: '12.5px', color: '#6e6c68' }}>UPI &amp; Cash on Delivery</span>
+                      <strong style={{ fontSize: '15px', color: '#FAFAFA', display: 'block' }}>Secure Payments</strong>
+                      <span style={{ fontSize: '12.5px', color: '#929292' }}>UPI &amp; Cash on Delivery</span>
                     </div>
                   </div>
                 </div>
@@ -1279,12 +1184,12 @@ function App() {
                       width: '38px',
                       height: '38px',
                       borderRadius: '50%',
-                      backgroundColor: '#ffffff',
-                      color: '#171717',
-                      border: '1px solid #e6e2dc',
+                      backgroundColor: '#222222',
+                      color: '#FAFAFA',
+                      border: '1px solid rgba(209, 209, 209, 0.24)',
                       cursor: 'pointer',
                       fontSize: '16px',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+                      boxShadow: '0 4px 12px rgba(34, 34, 34, 0.08)'
                     }}
                   >
                     ↑
@@ -1297,14 +1202,14 @@ function App() {
                       width: '44px',
                       height: '44px',
                       borderRadius: '50%',
-                      backgroundColor: '#0B0B0C',
-                      color: '#C9A96A',
-                      border: '1px solid #C9A96A',
+                      backgroundColor: '#222222',
+                      color: '#D1D1D1',
+                      border: '1px solid #D1D1D1',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 6px 16px rgba(11,11,12,0.2)'
+                      boxShadow: '0 6px 16px rgba(34, 34, 34, 0.2)'
                     }}
                   >
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
@@ -1337,6 +1242,8 @@ function App() {
                     ? 'Shoes'
                     : selectedCategory === 'clothing'
                     ? 'Apparel'
+                    : selectedCategory === 'accessories'
+                    ? 'Accessories'
                     : 'All Products'}
                 </h2>
                 <p className="collection-subtitle">
@@ -1348,7 +1255,8 @@ function App() {
                 {[
                   { id: 'all', label: 'All Products' },
                   { id: 'shoes', label: 'Shoes' },
-                  { id: 'clothing', label: 'Apparel' }
+                  { id: 'clothing', label: 'Apparel' },
+                  { id: 'accessories', label: 'Accessories' }
                 ].map((cat) => {
                   const isActive = selectedCategory === cat.id && !selectedSubCategory;
                   return (
@@ -1377,6 +1285,16 @@ function App() {
                   </button>
                 )}
               </div>
+
+              {selectedCategory === 'accessories' && (
+                <div className="category-pills">
+                  {['Watches', 'Sunglasses', 'Caps', 'Perfumes', 'Belts', 'Bracelets'].map((name) => (
+                    <button key={name} type="button" className={`acc-pill${selectedSubCategory === name ? ' is-active' : ''}`} onClick={() => handleSelectHomeCategory('accessories', name)}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <style>{card3dCss}</style>
               <div className="sort-toolbar">
@@ -1505,7 +1423,7 @@ function App() {
                           >
                             <HeartIcon
                               filled={isWishlisted}
-                              stroke={isWishlisted ? '#ff4d6d' : '#171717'}
+                              stroke={isWishlisted ? '#D1D1D1' : '#FAFAFA'}
                               size="15px"
                             />
                           </button>
@@ -1579,9 +1497,9 @@ function App() {
                 type="button"
                 onClick={fetchOrders}
                 style={{
-                  backgroundColor: '#0B0B0C',
-                  border: '1px solid #0B0B0C',
-                  color: '#ffffff',
+                  backgroundColor: '#D1D1D1',
+                  border: '1px solid #D1D1D1',
+                  color: '#222222',
                   padding: '9px 18px',
                   borderRadius: '0px',
                   cursor: 'pointer',
@@ -1594,13 +1512,13 @@ function App() {
             </div>
 
             {loadingOrders ? (
-              <p style={{ color: '#6e6c68' }}>Loading orders from database...</p>
+              <p style={{ color: '#929292' }}>Loading orders from database...</p>
             ) : adminError ? (
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #C9A96A', borderRadius: '0px', padding: '28px', textAlign: 'center', color: '#6e6c68' }}>
+              <div style={{ backgroundColor: '#222222', border: '1px solid #D1D1D1', borderRadius: '0px', padding: '28px', textAlign: 'center', color: '#929292' }}>
                 {adminError}
               </div>
             ) : adminOrders.length === 0 ? (
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #e6e2dc', borderRadius: '0px', padding: '36px', textAlign: 'center', color: '#6e6c68' }}>
+              <div style={{ backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', borderRadius: '0px', padding: '36px', textAlign: 'center', color: '#929292' }}>
                 No orders found yet.
               </div>
             ) : (
@@ -1609,33 +1527,33 @@ function App() {
                   <div
                     key={ord._id}
                     style={{
-                      backgroundColor: '#ffffff',
+                      backgroundColor: '#222222',
                       borderRadius: '0px',
                       padding: '20px',
-                      border: '1px solid #e6e2dc'
+                      border: '1px solid rgba(209, 209, 209, 0.24)'
                     }}
                   >
                     <div className="admin-order-header">
                       <div>
-                        <h3 style={{ margin: '0 0 4px 0', fontSize: '17px', color: '#171717' }}>
+                        <h3 style={{ margin: '0 0 4px 0', fontSize: '17px', color: '#FAFAFA' }}>
                           {ord.customerName}
                         </h3>
-                        <p style={{ margin: 0, color: '#6e6c68', fontSize: '13px', wordBreak: 'break-word' }}>
+                        <p style={{ margin: 0, color: '#929292', fontSize: '13px', wordBreak: 'break-word' }}>
                           Phone: {ord.phone} | Address: {ord.address}
                         </p>
                       </div>
                       <div className="admin-order-total">
-                        <span style={{ fontSize: '18px', fontWeight: 700, color: '#171717' }}>
+                        <span style={{ fontSize: '18px', fontWeight: 700, color: '#FAFAFA' }}>
                           ₹{Number(ord.totalAmount).toLocaleString('en-IN')}
                         </span>
-                        <p style={{ margin: '4px 0 0 0', color: '#6e6c68', fontSize: '12px' }}>
+                        <p style={{ margin: '4px 0 0 0', color: '#929292', fontSize: '12px' }}>
                           Payment: {ord.paymentMethod}
                         </p>
                       </div>
                     </div>
 
                     <div>
-                      <h4 style={{ margin: '0 0 10px 0', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.8px', color: '#6e6c68' }}>
+                      <h4 style={{ margin: '0 0 10px 0', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.8px', color: '#929292' }}>
                         Ordered Items
                       </h4>
                       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -1644,8 +1562,8 @@ function App() {
                             <div
                               key={idx}
                               style={{
-                                backgroundColor: '#F8F5EF',
-                                border: '1px solid #e6e2dc',
+                                backgroundColor: '#222222',
+                                border: '1px solid rgba(209, 209, 209, 0.24)',
                                 padding: '8px 12px',
                                 borderRadius: '0px',
                                 fontSize: '13px',
@@ -1676,13 +1594,13 @@ function App() {
         )}
       </main>
 
-      {/* DARK FOOTER (#0B0B0C) */}
+      {/* DARK FOOTER (#222222) */}
       <footer className="site-footer">
         <div className="footer-grid">
           <div className="footer-span-full">
             <h2 className="footer-brand">AEROX</h2>
             <span className="footer-brand-sub">Men&apos;s Fashion</span>
-            <p style={{ fontSize: '13px', color: '#a9adb3', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: '13px', color: '#929292', lineHeight: 1.6, margin: 0 }}>
               Dress well. Live better.
             </p>
           </div>
@@ -1733,7 +1651,7 @@ function App() {
 
           <div className="footer-span-full">
             <h3 className="footer-heading">Subscribe to our newsletter</h3>
-            <p style={{ fontSize: '12.5px', color: '#a9adb3', margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: '12.5px', color: '#929292', margin: 0, lineHeight: 1.5 }}>
               Get the latest updates and style drops.
             </p>
             <form className="footer-newsletter-form" onSubmit={handleNewsletterSubmit}>
@@ -1751,7 +1669,7 @@ function App() {
               <button type="submit" aria-label="Subscribe">→</button>
             </form>
             {newsletterStatus && (
-              <p style={{ fontSize: '12px', color: '#C9A96A', margin: '8px 0 0 0' }}>{newsletterStatus}</p>
+              <p style={{ fontSize: '12px', color: '#D1D1D1', margin: '8px 0 0 0' }}>{newsletterStatus}</p>
             )}
           </div>
         </div>
@@ -1764,7 +1682,7 @@ function App() {
             style={{
               background: 'none',
               border: 'none',
-              color: '#a9adb3',
+              color: '#929292',
               fontSize: '12px',
               cursor: 'pointer',
               textDecoration: 'underline',
@@ -1778,28 +1696,28 @@ function App() {
 
       {/* --- INDIA SIZE CHART MODAL --- */}
       {isSizeChartOpen && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.7)', zIndex: 160 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '24px', borderRadius: '0px', maxWidth: '420px', border: '1px solid #e6e2dc' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e6e2dc', paddingBottom: '12px', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '19px', fontWeight: 700, color: '#171717' }}>India Size Guide</h3>
-              <button type="button" onClick={() => setIsSizeChartOpen(false)} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#171717' }}>✕</button>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.7)', zIndex: 160 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '24px', borderRadius: '0px', maxWidth: '420px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(209, 209, 209, 0.24)', paddingBottom: '12px', marginBottom: '16px' }}>
+              <h3 style={{ margin: 0, fontSize: '19px', fontWeight: 700, color: '#FAFAFA' }}>India Size Guide</h3>
+              <button type="button" onClick={() => setIsSizeChartOpen(false)} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#FAFAFA' }}>✕</button>
             </div>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'center' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#0B0B0C', color: '#ffffff' }}>
-                    <th style={{ padding: '9px', border: '1px solid #e6e2dc' }}>India Size</th>
-                    <th style={{ padding: '9px', border: '1px solid #e6e2dc' }}>Foot Length (cm)</th>
-                    <th style={{ padding: '9px', border: '1px solid #e6e2dc' }}>EU Size</th>
+                  <tr style={{ backgroundColor: '#222222', color: '#FAFAFA' }}>
+                    <th style={{ padding: '9px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>India Size</th>
+                    <th style={{ padding: '9px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>Foot Length (cm)</th>
+                    <th style={{ padding: '9px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>EU Size</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>6</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>24.5 cm</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>40</td></tr>
-                  <tr><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>7</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>25.4 cm</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>41</td></tr>
-                  <tr><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>8</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>26.2 cm</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>42</td></tr>
-                  <tr><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>9</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>27.1 cm</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>43</td></tr>
-                  <tr><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>10</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>27.9 cm</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>44</td></tr>
-                  <tr><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>11</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>28.8 cm</td><td style={{ padding: '8px', border: '1px solid #e6e2dc' }}>45</td></tr>
+                  <tr><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>6</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>24.5 cm</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>40</td></tr>
+                  <tr><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>7</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>25.4 cm</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>41</td></tr>
+                  <tr><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>8</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>26.2 cm</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>42</td></tr>
+                  <tr><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>9</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>27.1 cm</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>43</td></tr>
+                  <tr><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>10</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>27.9 cm</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>44</td></tr>
+                  <tr><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>11</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>28.8 cm</td><td style={{ padding: '8px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>45</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1809,39 +1727,39 @@ function App() {
 
       {/* --- SAME DAY DELIVERY DRAWER --- */}
       {isSameDayOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(11,11,12,0.65)', zIndex: 150, display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(34, 34, 34, 0.65)', zIndex: 150, display: 'flex', justifyContent: 'flex-end' }}>
           <div className="drawer-panel-light">
             <button
               type="button"
               onClick={() => setIsSameDayOpen(false)}
-              style={{ position: 'absolute', top: '18px', right: '20px', background: 'none', border: 'none', color: '#171717', fontSize: '22px', cursor: 'pointer' }}
+              style={{ position: 'absolute', top: '18px', right: '20px', background: 'none', border: 'none', color: '#FAFAFA', fontSize: '22px', cursor: 'pointer' }}
             >
               ✕
             </button>
 
             <div style={{ textAlign: 'center', marginTop: '12px', marginBottom: '26px' }}>
-              <h2 style={{ fontSize: '22px', fontWeight: 700, margin: '0 0 8px 0', color: '#171717' }}>
+              <h2 style={{ fontSize: '22px', fontWeight: 700, margin: '0 0 8px 0', color: '#FAFAFA' }}>
                 Same Day Delivery
               </h2>
-              <p style={{ fontSize: '13px', color: '#6e6c68', lineHeight: 1.5, margin: 0 }}>
+              <p style={{ fontSize: '13px', color: '#929292', lineHeight: 1.5, margin: 0 }}>
                 Check delivery availability for your pincode.
               </p>
             </div>
 
             <form onSubmit={handleCheckPincode} style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '11px', color: '#6e6c68', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+              <label style={{ display: 'block', fontSize: '11px', color: '#929292', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '1px' }}>
                 Pincode *
               </label>
-              <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #d7d3cb', borderRadius: '0px', padding: '10px 12px', backgroundColor: '#F8F5EF' }}>
+              <div style={{ display: 'flex', alignItems: 'center', border: '1px solid rgba(209, 209, 209, 0.24)', borderRadius: '0px', padding: '10px 12px', backgroundColor: '#222222' }}>
                 <input
                   type="text"
                   maxLength="6"
                   placeholder="Enter 6-digit pincode"
                   value={deliveryPincode}
                   onChange={(e) => setDeliveryPincode(e.target.value.replace(/\D/g, ''))}
-                  style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', color: '#171717', backgroundColor: 'transparent' }}
+                  style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', color: '#FAFAFA', backgroundColor: 'transparent' }}
                 />
-                <button type="submit" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#171717', fontWeight: 700 }}>
+                <button type="submit" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#FAFAFA', fontWeight: 700 }}>
                   →
                 </button>
               </div>
@@ -1850,7 +1768,7 @@ function App() {
             <button
               type="button"
               onClick={handleUseLocation}
-              style={{ width: '100%', backgroundColor: 'transparent', color: '#171717', border: '1px solid #171717', borderRadius: '0px', padding: '11px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', marginBottom: '14px' }}
+              style={{ width: '100%', backgroundColor: 'transparent', color: '#FAFAFA', border: '1px solid #D1D1D1', borderRadius: '0px', padding: '11px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', marginBottom: '14px' }}
             >
               Use my location
             </button>
@@ -1862,13 +1780,13 @@ function App() {
                 setAuthMode('login');
                 setIsAuthModalOpen(true);
               }}
-              style={{ width: '100%', backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', borderRadius: '0px', padding: '13px', fontSize: '12.5px', fontWeight: 600, letterSpacing: '0.8px', cursor: 'pointer', textTransform: 'uppercase' }}
+              style={{ width: '100%', backgroundColor: '#D1D1D1', color: '#222222', border: 'none', borderRadius: '0px', padding: '13px', fontSize: '12.5px', fontWeight: 600, letterSpacing: '0.8px', cursor: 'pointer', textTransform: 'uppercase' }}
             >
               Log In
             </button>
 
             {deliveryMessage && (
-              <p style={{ marginTop: '16px', fontSize: '12.5px', color: '#171717', backgroundColor: '#F8F5EF', padding: '10px 12px', borderRadius: '0px', textAlign: 'center', lineHeight: 1.45, border: '1px solid #e6e2dc' }}>
+              <p style={{ marginTop: '16px', fontSize: '12.5px', color: '#FAFAFA', backgroundColor: '#222222', padding: '10px 12px', borderRadius: '0px', textAlign: 'center', lineHeight: 1.45, border: '1px solid rgba(209, 209, 209, 0.24)' }}>
                 {deliveryMessage}
               </p>
             )}
@@ -1881,28 +1799,28 @@ function App() {
         <div className="cookie-banner">
           <div className="cookie-banner-inner">
             <div className="cookie-banner-text">
-              <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', fontWeight: 700, color: '#171717' }}>
+              <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', fontWeight: 700, color: '#FAFAFA' }}>
                 Cookie Preferences
               </h3>
-              <p style={{ margin: 0, fontSize: '12.5px', color: '#6e6c68', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '12.5px', color: '#929292', lineHeight: 1.5 }}>
                 We use cookies to keep AEROX running smoothly and improve your experience.
               </p>
 
               {showCookieSettings && (
-                <div style={{ marginTop: '12px', padding: '12px', backgroundColor: '#F8F5EF', borderRadius: '0px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', border: '1px solid #e6e2dc' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#171717' }}>
+                <div style={{ marginTop: '12px', padding: '12px', backgroundColor: '#222222', borderRadius: '0px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#FAFAFA' }}>
                     <input type="checkbox" checked={cookiePrefs.necessary} disabled /> Necessary (Always On)
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#171717', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#FAFAFA', cursor: 'pointer' }}>
                     <input type="checkbox" checked={cookiePrefs.analytics} onChange={(e) => setCookiePrefs({ ...cookiePrefs, analytics: e.target.checked })} /> Analytics
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#171717', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#FAFAFA', cursor: 'pointer' }}>
                     <input type="checkbox" checked={cookiePrefs.marketing} onChange={(e) => setCookiePrefs({ ...cookiePrefs, marketing: e.target.checked })} /> Marketing
                   </label>
                   <button
                     type="button"
                     onClick={handleSaveCookiePrefs}
-                    style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '7px 14px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', borderRadius: '0px' }}
+                    style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '7px 14px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', borderRadius: '0px' }}
                   >
                     SAVE
                   </button>
@@ -1914,21 +1832,21 @@ function App() {
               <button
                 type="button"
                 onClick={() => setShowCookieSettings(!showCookieSettings)}
-                style={{ backgroundColor: 'transparent', color: '#171717', border: '1px solid #171717', padding: '10px 15px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', textTransform: 'uppercase', borderRadius: '0px' }}
+                style={{ backgroundColor: 'transparent', color: '#FAFAFA', border: '1px solid #D1D1D1', padding: '10px 15px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', textTransform: 'uppercase', borderRadius: '0px' }}
               >
                 Settings {showCookieSettings ? '▲' : '▼'}
               </button>
               <button
                 type="button"
                 onClick={handleRejectAllCookies}
-                style={{ backgroundColor: '#efede8', color: '#171717', border: '1px solid #d7d3cb', padding: '10px 16px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', textTransform: 'uppercase', borderRadius: '0px' }}
+                style={{ backgroundColor: '#222222', color: '#FAFAFA', border: '1px solid rgba(209, 209, 209, 0.24)', padding: '10px 16px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', textTransform: 'uppercase', borderRadius: '0px' }}
               >
                 Reject
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAllCookies}
-                style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: '1px solid #0B0B0C', padding: '10px 18px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', textTransform: 'uppercase', borderRadius: '0px' }}
+                style={{ backgroundColor: '#D1D1D1', color: '#222222', border: '1px solid #D1D1D1', padding: '10px 18px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer', textTransform: 'uppercase', borderRadius: '0px' }}
               >
                 Accept All
               </button>
@@ -1939,47 +1857,47 @@ function App() {
 
       {/* --- LOGIN / SIGNUP MODAL --- */}
       {isAuthModalOpen && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.72)', zIndex: 130 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '26px', borderRadius: '0px', maxWidth: '390px', border: '1px solid #e6e2dc' }}>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.72)', zIndex: 130 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '26px', borderRadius: '0px', maxWidth: '390px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h2 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: '#171717' }}>
+              <h2 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>
                 {authMode === 'login' ? 'Sign In to AEROX' : 'Create Account'}
               </h2>
-              <button type="button" onClick={() => setIsAuthModalOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+              <button type="button" onClick={() => setIsAuthModalOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '20px', cursor: 'pointer' }}>✕</button>
             </div>
 
             <form onSubmit={handleAuthSubmit}>
               {authMode === 'signup' && (
                 <>
                   <div style={{ marginBottom: '12px' }}>
-                    <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Full Name</label>
-                    <input type="text" required value={authForm.name} onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
+                    <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Full Name</label>
+                    <input type="text" required value={authForm.name} onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
                   </div>
                   <div style={{ marginBottom: '12px' }}>
-                    <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Phone Number</label>
-                    <input type="tel" required value={authForm.phone} onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
+                    <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Phone Number</label>
+                    <input type="tel" required value={authForm.phone} onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
                   </div>
                 </>
               )}
               <div style={{ marginBottom: '12px' }}>
-                <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Email Address</label>
-                <input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
+                <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Email Address</label>
+                <input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
               </div>
               <div style={{ marginBottom: '20px' }}>
-                <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Password</label>
-                <input type="password" required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
+                <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Password</label>
+                <input type="password" required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
               </div>
 
-              <button type="submit" style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '13px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '13px', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+              <button type="submit" style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '13px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '13px', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
                 {authMode === 'login' ? 'Login' : 'Sign Up'}
               </button>
             </form>
 
-            <p style={{ textAlign: 'center', color: '#6e6c68', fontSize: '13px', marginTop: '16px', marginBottom: 0 }}>
+            <p style={{ textAlign: 'center', color: '#929292', fontSize: '13px', marginTop: '16px', marginBottom: 0 }}>
               {authMode === 'login' ? "Don't have an account? " : 'Already have an account? '}
               <span
                 onClick={() => setAuthMode(authMode === 'login' ? 'signup' : 'login')}
-                style={{ color: '#171717', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
+                style={{ color: '#FAFAFA', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
               >
                 {authMode === 'login' ? 'Sign Up' : 'Login'}
               </span>
@@ -1990,22 +1908,22 @@ function App() {
 
       {/* --- MY ACCOUNT MODAL --- */}
       {isAccountModalOpen && currentUser && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.72)', zIndex: 130 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '26px', borderRadius: '0px', maxWidth: '360px', border: '1px solid #e6e2dc' }}>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.72)', zIndex: 130 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '26px', borderRadius: '0px', maxWidth: '360px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h2 style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#171717' }}>My Account</h2>
-              <button type="button" onClick={() => setIsAccountModalOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+              <h2 style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>My Account</h2>
+              <button type="button" onClick={() => setIsAccountModalOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '20px', cursor: 'pointer' }}>✕</button>
             </div>
-            <p style={{ color: '#6e6c68', fontSize: '14px', margin: '8px 0' }}>Name: <strong style={{ color: '#171717' }}>{currentUser.name}</strong></p>
-            <p style={{ color: '#6e6c68', fontSize: '14px', margin: '8px 0' }}>Email: <strong style={{ color: '#171717' }}>{currentUser.email}</strong></p>
-            <p style={{ color: '#6e6c68', fontSize: '14px', margin: '8px 0 20px 0' }}>Phone: <strong style={{ color: '#171717' }}>{currentUser.phone}</strong></p>
+            <p style={{ color: '#929292', fontSize: '14px', margin: '8px 0' }}>Name: <strong style={{ color: '#FAFAFA' }}>{currentUser.name}</strong></p>
+            <p style={{ color: '#929292', fontSize: '14px', margin: '8px 0' }}>Email: <strong style={{ color: '#FAFAFA' }}>{currentUser.email}</strong></p>
+            <p style={{ color: '#929292', fontSize: '14px', margin: '8px 0 20px 0' }}>Phone: <strong style={{ color: '#FAFAFA' }}>{currentUser.phone}</strong></p>
             <button
               type="button"
               onClick={() => {
                 setCurrentUser(null);
                 setIsAccountModalOpen(false);
               }}
-              style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '11px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, letterSpacing: '0.8px', textTransform: 'uppercase' }}
+              style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '11px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, letterSpacing: '0.8px', textTransform: 'uppercase' }}
             >
               Logout
             </button>
@@ -2015,27 +1933,27 @@ function App() {
 
       {/* --- TRACK ORDER MODAL --- */}
       {isTrackModalOpen && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.72)', zIndex: 130 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '26px', borderRadius: '0px', maxWidth: '410px', border: '1px solid #e6e2dc' }}>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.72)', zIndex: 130 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '26px', borderRadius: '0px', maxWidth: '410px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h2 style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#171717' }}>Track Your Order</h2>
-              <button type="button" onClick={() => setIsTrackModalOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+              <h2 style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>Track Your Order</h2>
+              <button type="button" onClick={() => setIsTrackModalOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '20px', cursor: 'pointer' }}>✕</button>
             </div>
             <form onSubmit={handleTrackOrder} style={{ display: 'flex', gap: '10px', marginBottom: '18px' }}>
-              <input type="tel" placeholder="Enter Phone Number" required value={trackPhone} onChange={(e) => setTrackPhone(e.target.value)} style={{ flex: 1, minWidth: 0, padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
-              <button type="submit" style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '10px 16px', borderRadius: '0px', fontWeight: 600, cursor: 'pointer', flexShrink: 0 }}>Track</button>
+              <input type="tel" placeholder="Enter Phone Number" required value={trackPhone} onChange={(e) => setTrackPhone(e.target.value)} style={{ flex: 1, minWidth: 0, padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
+              <button type="submit" style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '10px 16px', borderRadius: '0px', fontWeight: 600, cursor: 'pointer', flexShrink: 0 }}>Track</button>
             </form>
 
             {trackedOrders !== null && (
               trackedOrders.length === 0 ? (
-                <p style={{ color: '#6e6c68', fontSize: '14px', textAlign: 'center' }}>No orders found for this phone number.</p>
+                <p style={{ color: '#929292', fontSize: '14px', textAlign: 'center' }}>No orders found for this phone number.</p>
               ) : (
                 <div style={{ maxHeight: '220px', overflowY: 'auto' }}>
                   {trackedOrders.map((ord) => (
-                    <div key={ord._id} style={{ backgroundColor: '#F8F5EF', border: '1px solid #e6e2dc', padding: '12px', borderRadius: '0px', marginBottom: '10px', fontSize: '13px' }}>
-                      <p style={{ margin: '0 0 4px 0', color: '#171717', fontWeight: 700 }}>Status: Confirmed &amp; Processing</p>
+                    <div key={ord._id} style={{ backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', padding: '12px', borderRadius: '0px', marginBottom: '10px', fontSize: '13px' }}>
+                      <p style={{ margin: '0 0 4px 0', color: '#FAFAFA', fontWeight: 700 }}>Status: Confirmed &amp; Processing</p>
                       <p style={{ margin: '0 0 4px 0' }}>Total: ₹{ord.totalAmount} ({ord.paymentMethod})</p>
-                      <p style={{ margin: 0, color: '#6e6c68' }}>Items: {ord.items.map((i) => i.name).join(', ')}</p>
+                      <p style={{ margin: 0, color: '#929292' }}>Items: {ord.items.map((i) => i.name).join(', ')}</p>
                     </div>
                   ))}
                 </div>
@@ -2047,19 +1965,19 @@ function App() {
 
       {/* --- HELP MODAL --- */}
       {isHelpModalOpen && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.72)', zIndex: 130 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '26px', borderRadius: '0px', maxWidth: '390px', border: '1px solid #e6e2dc' }}>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.72)', zIndex: 130 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '26px', borderRadius: '0px', maxWidth: '390px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <h2 style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#171717' }}>AEROX Support</h2>
-              <button type="button" onClick={() => setIsHelpModalOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+              <h2 style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>AEROX Support</h2>
+              <button type="button" onClick={() => setIsHelpModalOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '20px', cursor: 'pointer' }}>✕</button>
             </div>
-            <p style={{ color: '#6e6c68', fontSize: '14px', lineHeight: 1.75, margin: '0 0 18px 0' }}>
-              • <strong style={{ color: '#171717' }}>Delivery:</strong> Pan-India shipping.<br />
-              • <strong style={{ color: '#171717' }}>Exchange:</strong> Easy size exchange.<br />
-              • <strong style={{ color: '#171717' }}>Email:</strong> support@aeroxstore.com<br />
-              • <strong style={{ color: '#171717' }}>Helpline:</strong> +91 73590 65568
+            <p style={{ color: '#929292', fontSize: '14px', lineHeight: 1.75, margin: '0 0 18px 0' }}>
+              • <strong style={{ color: '#FAFAFA' }}>Delivery:</strong> Pan-India shipping.<br />
+              • <strong style={{ color: '#FAFAFA' }}>Exchange:</strong> Easy size exchange.<br />
+              • <strong style={{ color: '#FAFAFA' }}>Email:</strong> support@aeroxstore.com<br />
+              • <strong style={{ color: '#FAFAFA' }}>Helpline:</strong> +91 73590 65568
             </p>
-            <button type="button" onClick={() => setIsHelpModalOpen(false)} style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '11px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+            <button type="button" onClick={() => setIsHelpModalOpen(false)} style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '11px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, letterSpacing: '0.8px', textTransform: 'uppercase' }}>
               Got It
             </button>
           </div>
@@ -2068,21 +1986,21 @@ function App() {
 
       {/* --- WISHLIST DRAWER --- */}
       {isWishlistOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(11,11,12,0.6)', zIndex: 100, display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(34, 34, 34, 0.6)', zIndex: 100, display: 'flex', justifyContent: 'flex-end' }}>
           <div className="drawer-panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '14px', borderBottom: '1px solid #e6e2dc' }}>
-              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: '#171717' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '14px', borderBottom: '1px solid rgba(209, 209, 209, 0.24)' }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>
                 Your Wishlist
               </h2>
-              <button type="button" onClick={() => setIsWishlistOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '22px', cursor: 'pointer' }}>✕</button>
+              <button type="button" onClick={() => setIsWishlistOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '22px', cursor: 'pointer' }}>✕</button>
             </div>
 
             {wishlist.length === 0 ? (
-              <p style={{ color: '#6e6c68', textAlign: 'center', marginTop: '50px' }}>No items in your wishlist yet.</p>
+              <p style={{ color: '#929292', textAlign: 'center', marginTop: '50px' }}>No items in your wishlist yet.</p>
             ) : (
               <div style={{ flex: 1, overflowY: 'auto', marginTop: '16px' }}>
                 {wishlist.map((item) => (
-                  <div key={item._id} style={{ display: 'flex', gap: '14px', borderBottom: '1px solid #e6e2dc', paddingBottom: '14px', marginBottom: '14px', alignItems: 'center' }}>
+                  <div key={item._id} style={{ display: 'flex', gap: '14px', borderBottom: '1px solid rgba(209, 209, 209, 0.24)', paddingBottom: '14px', marginBottom: '14px', alignItems: 'center' }}>
                     <ProductImage
                       src={item.images && item.images[0]}
                       alt={item.name}
@@ -2096,15 +2014,15 @@ function App() {
                           setIsWishlistOpen(false);
                           openProductDetail(item);
                         }}
-                        style={{ margin: '0 0 4px 0', fontSize: '14px', color: '#171717', cursor: 'pointer' }}
+                        style={{ margin: '0 0 4px 0', fontSize: '14px', color: '#FAFAFA', cursor: 'pointer' }}
                       >
                         {item.name}
                       </h4>
-                      <p style={{ fontWeight: 700, margin: 0, color: '#171717' }}>
+                      <p style={{ fontWeight: 700, margin: 0, color: '#FAFAFA' }}>
                         ₹{Number(item.price).toLocaleString('en-IN')}
                       </p>
                     </div>
-                    <button type="button" onClick={() => toggleWishlist(item)} style={{ background: 'none', border: 'none', color: '#9c2f2f', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}>
+                    <button type="button" onClick={() => toggleWishlist(item)} style={{ background: 'none', border: 'none', color: '#929292', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}>
                       Remove
                     </button>
                   </div>
@@ -2117,21 +2035,21 @@ function App() {
 
       {/* --- CART DRAWER --- */}
       {isCartOpen && (
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(11,11,12,0.6)', zIndex: 100, display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(34, 34, 34, 0.6)', zIndex: 100, display: 'flex', justifyContent: 'flex-end' }}>
           <div className="drawer-panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '14px', borderBottom: '1px solid #e6e2dc', flexShrink: 0 }}>
-              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: '#171717' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '14px', borderBottom: '1px solid rgba(209, 209, 209, 0.24)', flexShrink: 0 }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>
                 Your Cart
               </h2>
-              <button type="button" onClick={() => setIsCartOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '22px', cursor: 'pointer' }}>✕</button>
+              <button type="button" onClick={() => setIsCartOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '22px', cursor: 'pointer' }}>✕</button>
             </div>
 
             {cart.length === 0 ? (
-              <p style={{ color: '#6e6c68', textAlign: 'center', marginTop: '50px', flex: 1 }}>Your cart is empty.</p>
+              <p style={{ color: '#929292', textAlign: 'center', marginTop: '50px', flex: 1 }}>Your cart is empty.</p>
             ) : (
               <div style={{ flex: 1, overflowY: 'auto', paddingRight: '4px', marginTop: '16px' }}>
                 {cart.map((item, index) => (
-                  <div key={`${item._id}-${item.selectedSize}-${index}`} style={{ display: 'flex', gap: '14px', borderBottom: '1px solid #e6e2dc', paddingBottom: '14px', marginBottom: '14px' }}>
+                  <div key={`${item._id}-${item.selectedSize}-${index}`} style={{ display: 'flex', gap: '14px', borderBottom: '1px solid rgba(209, 209, 209, 0.24)', paddingBottom: '14px', marginBottom: '14px' }}>
                     <ProductImage
                       src={item.images && item.images[0]}
                       alt={item.name}
@@ -2140,14 +2058,14 @@ function App() {
                       style={{ width: '68px', height: '68px', objectFit: 'cover', borderRadius: '0px', flexShrink: 0 }}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <h4 style={{ margin: '0 0 4px 0', fontSize: '14px', color: '#171717' }}>{item.name}</h4>
-                      <p style={{ color: '#6e6c68', fontSize: '12px', margin: '0 0 4px 0' }}>India Size: <strong>{item.selectedSize}</strong></p>
-                      <p style={{ fontWeight: 700, margin: 0, color: '#171717' }}>₹{Number(item.price).toLocaleString('en-IN')}</p>
+                      <h4 style={{ margin: '0 0 4px 0', fontSize: '14px', color: '#FAFAFA' }}>{item.name}</h4>
+                      <p style={{ color: '#929292', fontSize: '12px', margin: '0 0 4px 0' }}>India Size: <strong>{item.selectedSize}</strong></p>
+                      <p style={{ fontWeight: 700, margin: 0, color: '#FAFAFA' }}>₹{Number(item.price).toLocaleString('en-IN')}</p>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                      <button type="button" onClick={() => updateQuantity(index, 1)} style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', width: '25px', height: '25px', borderRadius: '0px', cursor: 'pointer' }}>+</button>
+                      <button type="button" onClick={() => updateQuantity(index, 1)} style={{ backgroundColor: '#222222', color: '#FAFAFA', border: 'none', width: '25px', height: '25px', borderRadius: '0px', cursor: 'pointer' }}>+</button>
                       <span style={{ fontSize: '13px', fontWeight: 600 }}>{item.qty}</span>
-                      <button type="button" onClick={() => updateQuantity(index, -1)} style={{ backgroundColor: '#efede8', color: '#171717', border: 'none', width: '25px', height: '25px', borderRadius: '0px', cursor: 'pointer' }}>−</button>
+                      <button type="button" onClick={() => updateQuantity(index, -1)} style={{ backgroundColor: '#222222', color: '#FAFAFA', border: 'none', width: '25px', height: '25px', borderRadius: '0px', cursor: 'pointer' }}>−</button>
                     </div>
                   </div>
                 ))}
@@ -2155,8 +2073,8 @@ function App() {
             )}
 
             {cart.length > 0 && (
-              <div style={{ borderTop: '1px solid #e6e2dc', paddingTop: '16px', flexShrink: 0 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '17px', fontWeight: 700, color: '#171717', marginBottom: '14px' }}>
+              <div style={{ borderTop: '1px solid rgba(209, 209, 209, 0.24)', paddingTop: '16px', flexShrink: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '17px', fontWeight: 700, color: '#FAFAFA', marginBottom: '14px' }}>
                   <span>Total:</span>
                   <span>₹{totalAmount.toLocaleString('en-IN')}</span>
                 </div>
@@ -2166,7 +2084,7 @@ function App() {
                     setIsCartOpen(false);
                     setIsCheckoutOpen(true);
                   }}
-                  style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '14px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '13px', letterSpacing: '0.8px', textTransform: 'uppercase' }}
+                  style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '14px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '13px', letterSpacing: '0.8px', textTransform: 'uppercase' }}
                 >
                   Proceed to Checkout
                 </button>
@@ -2178,32 +2096,32 @@ function App() {
 
       {/* --- CHECKOUT MODAL --- */}
       {isCheckoutOpen && !orderPlaced && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.72)', zIndex: 110 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '26px', borderRadius: '0px', maxWidth: '450px', border: '1px solid #e6e2dc' }}>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.72)', zIndex: 110 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '26px', borderRadius: '0px', maxWidth: '450px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h2 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: '#171717' }}>Shipping Details</h2>
-              <button type="button" onClick={() => setIsCheckoutOpen(false)} style={{ background: 'none', border: 'none', color: '#171717', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+              <h2 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: '#FAFAFA' }}>Shipping Details</h2>
+              <button type="button" onClick={() => setIsCheckoutOpen(false)} style={{ background: 'none', border: 'none', color: '#FAFAFA', fontSize: '20px', cursor: 'pointer' }}>✕</button>
             </div>
 
             <form onSubmit={handlePlaceOrder}>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Full Name</label>
-                <input type="text" name="fullName" value={formData.fullName} onChange={handleInputChange} required style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
+                <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Full Name</label>
+                <input type="text" name="fullName" value={formData.fullName} onChange={handleInputChange} required style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
               </div>
 
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Phone Number</label>
-                <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }} />
+                <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Phone Number</label>
+                <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }} />
               </div>
 
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Delivery Address</label>
-                <textarea name="address" rows="3" value={formData.address} onChange={handleInputChange} required style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717', resize: 'none' }} />
+                <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Delivery Address</label>
+                <textarea name="address" rows="3" value={formData.address} onChange={handleInputChange} required style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA', resize: 'none' }} />
               </div>
 
               <div style={{ marginBottom: '20px' }}>
-                <label style={{ display: 'block', color: '#6e6c68', fontSize: '12.5px', marginBottom: '5px' }}>Payment Option</label>
-                <select name="paymentMethod" value={formData.paymentMethod} onChange={handleInputChange} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#F8F5EF', border: '1px solid #d7d3cb', color: '#171717' }}>
+                <label style={{ display: 'block', color: '#929292', fontSize: '12.5px', marginBottom: '5px' }}>Payment Option</label>
+                <select name="paymentMethod" value={formData.paymentMethod} onChange={handleInputChange} style={{ width: '100%', padding: '10px', borderRadius: '0px', backgroundColor: '#222222', border: '1px solid rgba(209, 209, 209, 0.24)', color: '#FAFAFA' }}>
                   <option value="COD">Cash on Delivery (COD)</option>
                   <option value="UPI">UPI / GPay / PhonePe</option>
                 </select>
@@ -2211,10 +2129,10 @@ function App() {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px', fontWeight: 700, fontSize: '16px' }}>
                 <span>Total Payable:</span>
-                <span style={{ color: '#171717' }}>₹{totalAmount.toLocaleString('en-IN')}</span>
+                <span style={{ color: '#FAFAFA' }}>₹{totalAmount.toLocaleString('en-IN')}</span>
               </div>
 
-              <button type="submit" style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '14px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '13px', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+              <button type="submit" style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '14px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '13px', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
                 Place Order Now
               </button>
             </form>
@@ -2224,29 +2142,29 @@ function App() {
 
       {/* --- UPI QR CODE MODAL --- */}
       {showQrModal && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.75)', zIndex: 1000 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '26px', borderRadius: '0px', textAlign: 'center', maxWidth: '330px', border: '1px solid #e6e2dc' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 8px 0', color: '#171717' }}>Scan &amp; Pay via UPI</h3>
-            <p style={{ margin: '4px 0', color: '#6e6c68', fontSize: '14px' }}>
-              Total: <strong style={{ color: '#171717' }}>₹{totalAmount.toLocaleString('en-IN')}</strong>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.75)', zIndex: 1000 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '26px', borderRadius: '0px', textAlign: 'center', maxWidth: '330px', border: '1px solid rgba(209, 209, 209, 0.24)' }}>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 8px 0', color: '#FAFAFA' }}>Scan &amp; Pay via UPI</h3>
+            <p style={{ margin: '4px 0', color: '#929292', fontSize: '14px' }}>
+              Total: <strong style={{ color: '#FAFAFA' }}>₹{totalAmount.toLocaleString('en-IN')}</strong>
             </p>
             <img
               src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=aeroxstore@upi&pn=AEROX%20Store&am=${totalAmount}&cu=INR`}
               alt="UPI QR Code"
-              style={{ width: '200px', height: '200px', margin: '15px 0', borderRadius: '0px', border: '3px solid #0B0B0C' }}
+              style={{ width: '200px', height: '200px', margin: '15px 0', borderRadius: '0px', border: '3px solid #D1D1D1' }}
             />
-            <p style={{ fontSize: '12px', color: '#6e6c68', margin: '0 0 15px 0' }}>Scan using GPay, PhonePe, or Paytm</p>
+            <p style={{ fontSize: '12px', color: '#929292', margin: '0 0 15px 0' }}>Scan using GPay, PhonePe, or Paytm</p>
             <button
               type="button"
               onClick={() => saveOrderToDatabase('Paid via UPI')}
-              style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '12px 18px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '12.5px', letterSpacing: '0.8px', textTransform: 'uppercase' }}
+              style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '12px 18px', borderRadius: '0px', cursor: 'pointer', width: '100%', fontWeight: 600, fontSize: '12.5px', letterSpacing: '0.8px', textTransform: 'uppercase' }}
             >
               I Have Paid (Confirm Order)
             </button>
             <button
               type="button"
               onClick={() => setShowQrModal(false)}
-              style={{ backgroundColor: 'transparent', color: '#9c2f2f', border: 'none', padding: '8px', cursor: 'pointer', width: '100%', marginTop: '8px', fontSize: '13px', fontWeight: 600 }}
+              style={{ backgroundColor: 'transparent', color: '#929292', border: 'none', padding: '8px', cursor: 'pointer', width: '100%', marginTop: '8px', fontSize: '13px', fontWeight: 600 }}
             >
               Cancel
             </button>
@@ -2256,21 +2174,21 @@ function App() {
 
       {/* --- ORDER SUCCESS POPUP --- */}
       {orderPlaced && (
-        <div className="modal-overlay" style={{ backgroundColor: 'rgba(11,11,12,0.75)', zIndex: 120 }}>
-          <div className="modal-card" style={{ backgroundColor: '#ffffff', color: '#171717', padding: '32px 24px', borderRadius: '0px', textAlign: 'center', maxWidth: '400px', border: '1px solid #C9A96A' }}>
-            <div style={{ width: '52px', height: '52px', borderRadius: '50%', backgroundColor: '#0B0B0C', color: '#C9A96A', fontSize: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
+        <div className="modal-overlay" style={{ backgroundColor: 'rgba(34, 34, 34, 0.75)', zIndex: 120 }}>
+          <div className="modal-card" style={{ backgroundColor: '#222222', color: '#FAFAFA', padding: '32px 24px', borderRadius: '0px', textAlign: 'center', maxWidth: '400px', border: '1px solid #D1D1D1' }}>
+            <div style={{ width: '52px', height: '52px', borderRadius: '50%', backgroundColor: '#222222', color: '#D1D1D1', fontSize: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
               ✓
             </div>
-            <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '0 0 10px 0', color: '#171717' }}>
+            <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '0 0 10px 0', color: '#FAFAFA' }}>
               Order Confirmed
             </h2>
-            <p style={{ color: '#6e6c68', fontSize: '14px', marginBottom: '24px', lineHeight: 1.6 }}>
-              Thank you, <strong style={{ color: '#171717' }}>{placedCustomerName}</strong>. Your AEROX order is confirmed.
+            <p style={{ color: '#929292', fontSize: '14px', marginBottom: '24px', lineHeight: 1.6 }}>
+              Thank you, <strong style={{ color: '#FAFAFA' }}>{placedCustomerName}</strong>. Your AEROX order is confirmed.
             </p>
             <button
               type="button"
               onClick={closeAllModals}
-              style={{ backgroundColor: '#0B0B0C', color: '#ffffff', border: 'none', padding: '12px 26px', borderRadius: '0px', cursor: 'pointer', fontWeight: 600, letterSpacing: '0.8px', textTransform: 'uppercase' }}
+              style={{ backgroundColor: '#D1D1D1', color: '#222222', border: 'none', padding: '12px 26px', borderRadius: '0px', cursor: 'pointer', fontWeight: 600, letterSpacing: '0.8px', textTransform: 'uppercase' }}
             >
               Continue Shopping
             </button>
@@ -2281,4 +2199,4 @@ function App() {
   );
 }
 
-export default App;``
+export default App;

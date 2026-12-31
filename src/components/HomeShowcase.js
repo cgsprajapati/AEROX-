@@ -374,7 +374,7 @@ const ROUND_CATEGORIES = [
   {
     key: 'Accessories',
     label: 'Accessories',
-    filter: { main: 'all', sub: '' },
+    filter: { main: 'accessories', sub: '' },
     icon: (
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
         <path d="M10 27c0-7.7 6.3-14 14-14s14 6.3 14 14v2H10v-2z" />
@@ -493,7 +493,7 @@ function BestSellersSection({
                       <HeartIcon
                         filled={isWishlisted}
                         size="16px"
-                        stroke={isWishlisted ? '#ff4d6d' : '#171717'}
+                        stroke={isWishlisted ? '#D1D1D1' : '#FAFAFA'}
                       />
                     </button>
                   </div>
@@ -713,4 +713,4 @@ export default function HomeShowcase({
       <TrustStripSection />
     </div>
   );
-}
+} 
