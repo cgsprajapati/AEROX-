@@ -1,3 +1,4 @@
+import { ProductCard } from './ProductViews';
 import React, { useEffect, useState } from 'react';
 
 // Dynamically load campaign/banner images from src/assets when present.
@@ -224,8 +225,8 @@ function HeroSlider({ onSelectCategory }) {
           <h2 className="aerox-hero-title">
             {slide.line1}
             <br />
-            <span className="aerox-hero-highlight">{slide.highlight}</span>{' '}
-            {slide.line2After}
+            <span className="aerox-hero-highlight">{slide.highlight}{slide.id === 'slide-1' && ` ${slide.line2After}`}</span>{' '}
+            {slide.id !== 'slide-1' && slide.line2After}
           </h2>
           <p className="aerox-hero-desc">{slide.description}</p>
           <button
@@ -455,74 +456,8 @@ function BestSellersSection({
               const isWishlisted = wishlist.some((item) => item._id === product._id);
 
               return (
-                <article key={product._id} className="aerox-home-card">
-                  <div
-                    className="aerox-home-card-media"
-                    onClick={() => onOpenProduct(product)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onOpenProduct(product);
-                      }
-                    }}
-                  >
-                    <ProductImage
-                      src={product.images && product.images[0]}
-                      alt={product.name}
-                      className="aerox-home-card-img"
-                      placeholderLabel={product.subCategory || 'Product'}
-                      variant="light"
-                    />
-
-                    <button
-                      type="button"
-                      className="aerox-heart-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onToggleWishlist(product);
-                      }}
-                      aria-label={
-                        isWishlisted
-                          ? `Remove ${product.name} from wishlist`
-                          : `Add ${product.name} to wishlist`
-                      }
-                      title={isWishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
-                    >
-                      <HeartIcon
-                        filled={isWishlisted}
-                        size="16px"
-                        stroke={isWishlisted ? '#D1D1D1' : '#FAFAFA'}
-                      />
-                    </button>
-                  </div>
-
-                  <div className="aerox-home-card-body">
-                    <h3
-                      className="aerox-home-card-title"
-                      onClick={() => onOpenProduct(product)}
-                    >
-                      {product.name}
-                    </h3>
-
-                    <div className="aerox-home-card-price-row">
-                      <span className="aerox-home-card-price">
-                        ₹{Number(product.price).toLocaleString('en-IN')}
-                      </span>
-                      {product.mrp && Number(product.mrp) > Number(product.price) && (
-                        <span className="aerox-home-card-mrp">
-                          ₹{Number(product.mrp).toLocaleString('en-IN')}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="aerox-home-card-meta">
-                      {product.brand}
-                      {product.subCategory ? ` · ${product.subCategory}` : ''}
-                    </p>
-                  </div>
-                </article>
+                <ProductCard key={product._id} product={product} wished={isWishlisted} onWish={onToggleWishlist}
+                  onOpen={(p) => onOpenProduct(p)} />
               );
             })}
           </div>
@@ -620,8 +555,8 @@ function PromoBannersSection({ onSelectCategory }) {
 
 const TRUST_ITEMS = [
   {
-    title: 'Free Shipping',
-    desc: 'Pan-India delivery',
+    title: 'Delivery',
+    desc: 'Delivery charges apply',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
         <rect x="1" y="4" width="14" height="12" rx="1" />
@@ -713,4 +648,4 @@ export default function HomeShowcase({
       <TrustStripSection />
     </div>
   );
-} 
+}

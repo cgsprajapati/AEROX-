@@ -1,20 +1,20 @@
 :root {
-  --black: #222222;
-  --black-soft: #222222;
-  --ivory: #FAFAFA;
-  --ivory-soft: #FAFAFA;
-  --white: #FAFAFA;
-  --gold: #D1D1D1;
-  --gold-hover: #929292;
-  --text: #222222;
-  --muted: #929292;
-  --border: #D1D1D1;
+  --black: #07172D;
+  --black-soft: #07172D;
+  --ivory: #FFFFFF;
+  --ivory-soft: #FFFFFF;
+  --white: #FFFFFF;
+  --gold: #F5B544;
+  --gold-hover: #AAB4C2;
+  --text: #07172D;
+  --muted: #AAB4C2;
+  --border: #F5B544;
   --border-dark: rgba(250, 250, 250, 0.12);
   --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --radius-none: 0px;
   --radius-media: 2px;
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-hover: 0 18px 42px rgba(34, 34, 34, 0.08);
+  --shadow-hover: 0 18px 42px rgba(7, 23, 45, 0.08);
 }
 
 *,
@@ -30,8 +30,8 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -56,8 +56,8 @@ h6 {
 
 .aerox-app {
   font-family: var(--font);
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -116,7 +116,7 @@ h6 {
   justify-content: center;
   gap: 12px;
   background-color: var(--gold);
-  color: #222222;
+  color: #07172D;
   border: 1px solid var(--gold);
   padding: 14px 32px;
   font-size: 12px;
@@ -156,7 +156,7 @@ h6 {
 
 .aerox-btn-outline-white:hover {
   background-color: var(--gold);
-  color: #222222;
+  color: #07172D;
   border-color: var(--gold);
   transform: translateY(-1px);
 }
@@ -178,19 +178,19 @@ h6 {
 }
 
 .aerox-placeholder--light {
-  background-color: #222222;
-  color: #929292;
+  background-color: #07172D;
+  color: #AAB4C2;
 }
 
 .aerox-placeholder--dark {
-  background-color: #222222;
+  background-color: #07172D;
   color: rgba(250, 250, 250, 0.58);
 }
 
 .aerox-placeholder-frame {
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(209, 209, 209, 0.35);
+  border: 1px solid rgba(170, 180, 194, 0.35);
   border-radius: var(--radius-none);
   display: flex;
   flex-direction: column;
@@ -208,7 +208,7 @@ h6 {
 }
 
 /* =====================================================
-   DARK HEADER (#222222)
+   DARK HEADER (#07172D)
    ===================================================== */
 .main-navbar {
   background-color: var(--black);
@@ -349,7 +349,7 @@ h6 {
   height: 15px;
   padding: 0 3px;
   background-color: var(--gold);
-  color: #222222;
+  color: #07172D;
   font-size: 9.5px;
   font-weight: 700;
   border-radius: 50%;
@@ -374,7 +374,7 @@ h6 {
 .nav-admin-btn:hover {
   background-color: var(--gold) !important;
   border-color: var(--gold) !important;
-  color: #222222 !important;
+  color: #07172D !important;
 }
 
 .nav-admin-label-full {
@@ -386,7 +386,7 @@ h6 {
 }
 
 .nav-search-bar {
-  background-color: #222222;
+  background-color: #07172D;
   border-top: 1px solid rgba(250, 250, 250, 0.08);
   padding: 12px 32px;
 }
@@ -399,7 +399,7 @@ h6 {
   gap: 12px;
   background-color: transparent;
   border: none;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.45);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.45);
   border-radius: var(--radius-none);
   padding: 8px 4px;
 }
@@ -435,14 +435,14 @@ h6 {
 }
 
 /* =====================================================
-   HERO (#222222)
+   HERO (#07172D)
    ===================================================== */
 .aerox-hero {
   position: relative;
   background-color: var(--black);
   color: var(--white);
   overflow: hidden;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.2);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.2);
 }
 
 .aerox-hero-inner {
@@ -494,7 +494,7 @@ h6 {
   font-size: 15px;
   font-weight: 300;
   line-height: 1.75;
-  color: #929292;
+  color: #AAB4C2;
   max-width: 430px;
   margin: 0 0 38px 0;
 }
@@ -534,7 +534,7 @@ h6 {
 .aerox-hero-placeholder-box {
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(209, 209, 209, 0.32);
+  border: 1px solid rgba(170, 180, 194, 0.32);
   border-radius: var(--radius-none);
   display: flex;
   flex-direction: column;
@@ -556,7 +556,7 @@ h6 {
 
 .aerox-hero-placeholder-hint {
   font-size: 12px;
-  color: #929292;
+  color: #AAB4C2;
   letter-spacing: 0.4px;
 }
 
@@ -633,9 +633,9 @@ h6 {
    WHITE STRIP: 6 ROUND CATEGORY ICONS
    ===================================================== */
 .aerox-categories {
-  background-color: #222222;
+  background-color: #07172D;
   padding: 64px 0 60px 0;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.24);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.24);
 }
 
 .aerox-categories-track {
@@ -653,7 +653,7 @@ h6 {
   align-items: center;
   text-align: center;
   cursor: pointer;
-  color: #FAFAFA;
+  color: #FFFFFF;
   transition: transform 0.35s var(--ease-luxury);
 }
 
@@ -665,12 +665,12 @@ h6 {
   width: 86px;
   height: 86px;
   border-radius: 50%;
-  background-color: #222222;
-  border: 1px solid rgba(209, 209, 209, 0.24);
+  background-color: #07172D;
+  border: 1px solid rgba(170, 180, 194, 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FAFAFA;
+  color: #FFFFFF;
   margin-bottom: 16px;
   transition: border-color 0.3s var(--ease-luxury), background-color 0.3s var(--ease-luxury),
     color 0.3s var(--ease-luxury);
@@ -684,7 +684,7 @@ h6 {
 
 .aerox-cat-item:hover .aerox-cat-circle {
   border-color: var(--gold);
-  background-color: #222222;
+  background-color: #07172D;
   color: var(--gold);
 }
 
@@ -697,13 +697,13 @@ h6 {
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #FAFAFA;
+  color: #FFFFFF;
   margin-bottom: 5px;
 }
 
 .aerox-cat-link {
   font-size: 11.5px;
-  color: #929292;
+  color: #AAB4C2;
   letter-spacing: 0.5px;
   display: inline-flex;
   align-items: center;
@@ -717,10 +717,10 @@ h6 {
 }
 
 /* =====================================================
-   BEST SELLERS (#FAFAFA) — 1 ROW OF 4 PRODUCTS
+   BEST SELLERS (#FFFFFF) — 1 ROW OF 4 PRODUCTS
    ===================================================== */
 .aerox-section {
-  background-color: #222222;
+  background-color: #07172D;
   padding: 96px 0 84px 0;
 }
 
@@ -731,7 +731,7 @@ h6 {
   gap: 20px;
   margin-bottom: 42px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.24);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.24);
   flex-wrap: wrap;
 }
 
@@ -740,7 +740,7 @@ h6 {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 3px;
-  color: #929292;
+  color: #AAB4C2;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
@@ -750,7 +750,7 @@ h6 {
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.5px;
-  color: #FAFAFA;
+  color: #FFFFFF;
   margin: 0;
 }
 
@@ -758,7 +758,7 @@ h6 {
   background: none;
   border: none;
   border-bottom: 1px solid transparent;
-  color: #FAFAFA;
+  color: #FFFFFF;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 1.5px;
@@ -780,7 +780,7 @@ h6 {
 .aerox-loading-state {
   text-align: center;
   padding: 64px 20px;
-  color: #929292;
+  color: #AAB4C2;
   font-size: 14px;
   letter-spacing: 0.4px;
 }
@@ -804,7 +804,7 @@ h6 {
 .aerox-home-card-media {
   position: relative;
   aspect-ratio: 4 / 4.4;
-  background-color: #222222;
+  background-color: #07172D;
   border-radius: var(--radius-none);
   overflow: hidden;
   cursor: pointer;
@@ -829,8 +829,8 @@ h6 {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #222222;
-  border: 1px solid rgba(34, 34, 34, 0.08);
+  background-color: #07172D;
+  border: 1px solid rgba(7, 23, 45, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -857,7 +857,7 @@ h6 {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: #FAFAFA;
+  color: #FFFFFF;
   margin: 0 0 7px 0;
   cursor: pointer;
   transition: color 0.25s ease;
@@ -877,13 +877,13 @@ h6 {
 .aerox-home-card-price {
   font-size: 14.5px;
   font-weight: 600;
-  color: #FAFAFA;
+  color: #FFFFFF;
   letter-spacing: 0.2px;
 }
 
 .aerox-home-card-mrp {
   font-size: 12px;
-  color: #929292;
+  color: #AAB4C2;
   text-decoration: line-through;
 }
 
@@ -892,14 +892,14 @@ h6 {
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #929292;
+  color: #AAB4C2;
 }
 
 /* =====================================================
    TWO PROMO BANNERS SIDE BY SIDE
    ===================================================== */
 .aerox-promos {
-  background-color: #222222;
+  background-color: #07172D;
   padding: 12px 0 96px 0;
 }
 
@@ -925,14 +925,14 @@ h6 {
 }
 
 .aerox-promo-card--light {
-  background-color: #222222;
-  border: 1px solid rgba(209, 209, 209, 0.24);
-  color: #FAFAFA;
+  background-color: #07172D;
+  border: 1px solid rgba(170, 180, 194, 0.24);
+  color: #FFFFFF;
 }
 
 .aerox-promo-card--dark {
   background-color: var(--black);
-  border: 1px solid #D1D1D1;
+  border: 1px solid #F5B544;
   color: var(--white);
 }
 
@@ -948,7 +948,7 @@ h6 {
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 2.8px;
-  color: #929292;
+  color: #AAB4C2;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
@@ -962,7 +962,7 @@ h6 {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.4px;
-  color: #FAFAFA;
+  color: #FFFFFF;
   margin: 0 0 26px 0;
 }
 
@@ -974,7 +974,7 @@ h6 {
 .aerox-promo-sub {
   font-size: 13.5px;
   font-weight: 300;
-  color: #929292;
+  color: #AAB4C2;
   margin: 0 0 28px 0;
   line-height: 1.6;
 }
@@ -997,11 +997,11 @@ h6 {
 }
 
 /* =====================================================
-   TRUST STRIP (#FAFAFA)
+   TRUST STRIP (#FFFFFF)
    ===================================================== */
 .aerox-trust {
-  background-color: #222222;
-  border-top: 1px solid rgba(209, 209, 209, 0.24);
+  background-color: #07172D;
+  border-top: 1px solid rgba(170, 180, 194, 0.24);
   padding: 52px 0;
 }
 
@@ -1017,7 +1017,7 @@ h6 {
   justify-content: center;
   gap: 15px;
   padding: 12px 22px;
-  border-right: 1px solid rgba(209, 209, 209, 0.24);
+  border-right: 1px solid rgba(170, 180, 194, 0.24);
 }
 
 .aerox-trust-item:last-child {
@@ -1027,7 +1027,7 @@ h6 {
 .aerox-trust-icon {
   width: 32px;
   height: 32px;
-  color: #FAFAFA;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1049,24 +1049,24 @@ h6 {
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #FAFAFA;
+  color: #FFFFFF;
   margin: 0 0 3px 0;
 }
 
 .aerox-trust-desc {
   font-size: 12px;
-  color: #929292;
+  color: #AAB4C2;
   margin: 0;
 }
 
 /* =====================================================
-   DARK FOOTER (#222222)
+   DARK FOOTER (#07172D)
    ===================================================== */
 .site-footer {
   background-color: var(--black);
   color: var(--white);
   padding: 76px 32px 32px 32px;
-  border-top: 1px solid rgba(209, 209, 209, 0.22);
+  border-top: 1px solid rgba(170, 180, 194, 0.22);
 }
 
 .footer-grid {
@@ -1112,7 +1112,7 @@ h6 {
   flex-direction: column;
   gap: 11px;
   font-size: 13px;
-  color: #929292;
+  color: #AAB4C2;
 }
 
 .footer-list li {
@@ -1176,12 +1176,12 @@ h6 {
 }
 
 .footer-newsletter-form input::placeholder {
-  color: #929292;
+  color: #AAB4C2;
 }
 
 .footer-newsletter-form button {
   background-color: var(--gold);
-  color: #222222;
+  color: #07172D;
   border: none;
   padding: 0 20px;
   font-size: 16px;
@@ -1207,7 +1207,7 @@ h6 {
   gap: 12px;
   font-size: 11.5px;
   letter-spacing: 0.4px;
-  color: #929292;
+  color: #AAB4C2;
 }
 
 /* =====================================================
@@ -1251,7 +1251,7 @@ h6 {
   max-width: 460px;
   font-size: 14px;
   font-weight: 300;
-  color: #929292;
+  color: #AAB4C2;
   line-height: 1.65;
 }
 
@@ -1266,9 +1266,9 @@ h6 {
 .category-pill-btn {
   padding: 11px 26px;
   border-radius: var(--radius-none);
-  border: 1px solid rgba(209, 209, 209, 0.24);
-  background-color: #222222;
-  color: #FAFAFA;
+  border: 1px solid rgba(170, 180, 194, 0.24);
+  background-color: #07172D;
+  color: #FFFFFF;
   font-weight: 500;
   letter-spacing: 1.8px;
   text-transform: uppercase;
@@ -1283,10 +1283,10 @@ h6 {
 }
 
 .category-pill-btn.is-active {
-  background-color: #D1D1D1;
-  border-color: #D1D1D1;
+  background-color: #F5B544;
+  border-color: #F5B544;
   border-bottom: 2px solid var(--gold);
-  color: #222222;
+  color: #07172D;
 }
 
 .category-pill-btn.is-active:hover {
@@ -1295,8 +1295,8 @@ h6 {
 
 .category-pill-btn.is-sub-active {
   border-color: var(--gold);
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1307,8 +1307,8 @@ h6 {
   justify-content: space-between;
   align-items: center;
   padding: 16px 0 18px 0;
-  border-top: 1px solid rgba(209, 209, 209, 0.24);
-  border-bottom: 1px solid rgba(209, 209, 209, 0.24);
+  border-top: 1px solid rgba(170, 180, 194, 0.24);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.24);
   margin-bottom: 38px;
   flex-wrap: wrap;
   gap: 14px;
@@ -1318,11 +1318,11 @@ h6 {
   font-size: 11.5px;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #929292;
+  color: #AAB4C2;
 }
 
 .collection-count strong {
-  color: #FAFAFA;
+  color: #FFFFFF;
   font-weight: 600;
 }
 
@@ -1343,7 +1343,7 @@ h6 {
   font-size: 11.5px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #929292;
+  color: #AAB4C2;
 }
 
 .sort-select-box {
@@ -1355,9 +1355,9 @@ h6 {
 .sort-select {
   appearance: none;
   -webkit-appearance: none;
-  background-color: #222222;
-  color: #FAFAFA;
-  border: 1px solid rgba(209, 209, 209, 0.24);
+  background-color: #07172D;
+  color: #FFFFFF;
+  border: 1px solid rgba(170, 180, 194, 0.24);
   border-radius: var(--radius-none);
   padding: 9px 34px 9px 14px;
   font-size: 12.5px;
@@ -1377,7 +1377,7 @@ h6 {
   position: absolute;
   right: 12px;
   pointer-events: none;
-  color: #FAFAFA;
+  color: #FFFFFF;
 }
 
 .grid-view-toggles {
@@ -1385,7 +1385,7 @@ h6 {
   align-items: center;
   gap: 6px;
   padding-left: 16px;
-  border-left: 1px solid rgba(209, 209, 209, 0.24);
+  border-left: 1px solid rgba(170, 180, 194, 0.24);
 }
 
 .grid-toggle-btn {
@@ -1397,25 +1397,25 @@ h6 {
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-none);
-  color: #929292;
+  color: #AAB4C2;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .grid-toggle-btn:hover {
-  color: #FAFAFA;
-  border-color: rgba(209, 209, 209, 0.24);
+  color: #FFFFFF;
+  border-color: rgba(170, 180, 194, 0.24);
 }
 
 .grid-toggle-btn.is-active {
-  color: #FAFAFA;
-  border-color: #D1D1D1;
+  color: #FFFFFF;
+  border-color: #F5B544;
 }
 
 .collection-empty-state {
   text-align: center;
   padding: 72px 20px;
-  color: #929292;
+  color: #AAB4C2;
   font-size: 14.5px;
   display: flex;
   flex-direction: column;
@@ -1452,7 +1452,7 @@ h6 {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 4.4;
-  background-color: #222222;
+  background-color: #07172D;
   cursor: pointer;
   overflow: hidden;
 }
@@ -1478,7 +1478,7 @@ h6 {
   display: flex;
   flex-direction: column;
   flex: 1;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.24);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.24);
   transition: border-color 0.3s ease;
 }
 
@@ -1494,7 +1494,7 @@ h6 {
   font-size: 14px;
   font-weight: 500;
   margin: 0 0 7px 0;
-  color: #FAFAFA;
+  color: #FFFFFF;
   cursor: pointer;
   line-height: 1.4;
   transition: color 0.25s ease;
@@ -1513,7 +1513,7 @@ h6 {
 }
 
 .catalog-size-label {
-  color: #929292;
+  color: #AAB4C2;
   font-size: 10.5px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
@@ -1530,9 +1530,9 @@ h6 {
 .catalog-size-btn {
   min-width: 30px;
   padding: 4px 8px;
-  border: 1px solid rgba(209, 209, 209, 0.24);
-  background-color: #222222;
-  color: #FAFAFA;
+  border: 1px solid rgba(170, 180, 194, 0.24);
+  background-color: #07172D;
+  color: #FFFFFF;
   border-radius: var(--radius-none);
   font-size: 11px;
   font-weight: 500;
@@ -1546,17 +1546,17 @@ h6 {
 }
 
 .catalog-size-btn.is-selected {
-  border-color: #D1D1D1;
-  background-color: #D1D1D1;
-  color: #222222;
+  border-color: #F5B544;
+  background-color: #F5B544;
+  color: #07172D;
   font-weight: 600;
 }
 
 .catalog-add-btn {
   margin-top: auto;
-  background-color: #D1D1D1;
-  color: #222222;
-  border: 1px solid #D1D1D1;
+  background-color: #F5B544;
+  color: #07172D;
+  border: 1px solid #F5B544;
   padding: 12px 14px;
   border-radius: var(--radius-none);
   cursor: pointer;
@@ -1572,7 +1572,7 @@ h6 {
 .catalog-add-btn:hover {
   background-color: var(--gold);
   border-color: var(--gold);
-  color: #222222;
+  color: #07172D;
 }
 
 /* =====================================================
@@ -1582,8 +1582,8 @@ h6 {
   max-width: 1220px;
   margin: 0 auto;
   padding: 40px 32px 64px 32px;
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
 }
 
 .pdp-grid {
@@ -1599,11 +1599,11 @@ h6 {
 }
 
 .pdp-main-img-box {
-  background-color: #222222;
+  background-color: #07172D;
   border-radius: var(--radius-none);
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(209, 209, 209, 0.24);
+  border: 1px solid rgba(170, 180, 194, 0.24);
   height: 540px;
   display: flex;
   align-items: center;
@@ -1617,8 +1617,8 @@ h6 {
 }
 
 .pdp-gallery-card {
-  background-color: #222222;
-  border: 1px solid rgba(209, 209, 209, 0.24);
+  background-color: #07172D;
+  border: 1px solid rgba(170, 180, 194, 0.24);
   border-radius: var(--radius-none);
   overflow: hidden;
   position: relative;
@@ -1641,9 +1641,9 @@ h6 {
 .pdp-add-btn {
   width: 100%;
   max-width: 380px;
-  background-color: #D1D1D1;
-  color: #222222;
-  border: 1px solid #D1D1D1;
+  background-color: #F5B544;
+  color: #07172D;
+  border: 1px solid #F5B544;
   padding: 15px 26px;
   font-size: 12px;
   font-weight: 600;
@@ -1659,14 +1659,14 @@ h6 {
 .pdp-add-btn:hover {
   background-color: var(--gold);
   border-color: var(--gold);
-  color: #222222;
+  color: #07172D;
 }
 
 .pdp-pincode-form {
   display: flex;
   align-items: center;
-  border: 1px solid rgba(209, 209, 209, 0.24);
-  background-color: #222222;
+  border: 1px solid rgba(170, 180, 194, 0.24);
+  background-color: #07172D;
   max-width: 280px;
   padding: 10px 14px;
   border-radius: var(--radius-none);
@@ -1679,8 +1679,8 @@ h6 {
 }
 
 .pdp-recommended-section {
-  background-color: #222222;
-  border-top: 1px solid rgba(209, 209, 209, 0.24);
+  background-color: #07172D;
+  border-top: 1px solid rgba(170, 180, 194, 0.24);
   padding: 64px 32px 68px 32px;
 }
 
@@ -1693,14 +1693,14 @@ h6 {
 .pdp-rec-img-box {
   position: relative;
   height: 240px;
-  background-color: #222222;
+  background-color: #07172D;
   border-radius: var(--radius-none);
   overflow: hidden;
 }
 
 .pdp-trust-strip {
-  background-color: #222222;
-  border-top: 1px solid rgba(209, 209, 209, 0.24);
+  background-color: #07172D;
+  border-top: 1px solid rgba(170, 180, 194, 0.24);
   padding: 36px 32px;
 }
 
@@ -1739,7 +1739,7 @@ h6 {
   align-items: center;
   margin-bottom: 32px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.24);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.24);
   gap: 15px;
   flex-wrap: wrap;
 }
@@ -1748,7 +1748,7 @@ h6 {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  border-bottom: 1px solid rgba(209, 209, 209, 0.24);
+  border-bottom: 1px solid rgba(170, 180, 194, 0.24);
   padding-bottom: 12px;
   margin-bottom: 15px;
   gap: 12px;
@@ -1763,14 +1763,14 @@ h6 {
    DRAWERS, MODALS & COOKIE BANNER
    ===================================================== */
 .drawer-panel {
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
   height: 100vh;
   height: 100dvh;
   padding: 28px;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid rgba(209, 209, 209, 0.24);
+  border-left: 1px solid rgba(170, 180, 194, 0.24);
   box-sizing: border-box;
   width: 400px;
   max-width: 100%;
@@ -1779,8 +1779,8 @@ h6 {
 .drawer-panel-light {
   width: 390px;
   max-width: 100%;
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
   height: 100vh;
   height: 100dvh;
   padding: 30px 26px;
@@ -1817,10 +1817,10 @@ h6 {
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: #222222;
-  color: #FAFAFA;
+  background-color: #07172D;
+  color: #FFFFFF;
   padding: 22px 32px;
-  box-shadow: 0 -8px 28px rgba(34, 34, 34, 0.12);
+  box-shadow: 0 -8px 28px rgba(7, 23, 45, 0.12);
   z-index: 999;
   box-sizing: border-box;
   border-top: 1px solid var(--gold);
@@ -2199,28 +2199,78 @@ h6 {
   }
 }
 
-html, body, .aerox-app { background: #222222; color: #FAFAFA; }
-select option { background: #222222; color: #FAFAFA; }
+html, body, .aerox-app { background: #07172D; color: #FFFFFF; }
+select option { background: #07172D; color: #FFFFFF; }
 input, textarea, select { color-scheme: dark; }
 
 .pdp-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-.pdp-photo { position: relative; background: #222222; border: 1px solid rgba(209, 209, 209, .24); aspect-ratio: 4 / 5; }
+.pdp-photo { position: relative; background: #07172D; border: 1px solid rgba(170, 180, 194, .24); aspect-ratio: 4 / 5; }
 .pdp-photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pdp-thumbs { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 10px; overflow-x: auto; }
-.pdp-thumbs button { flex: 0 0 84px; height: 84px; padding: 0; border: 1px solid rgba(209, 209, 209, .4); background: #222222; cursor: pointer; }
-.pdp-thumbs button.is-active { border: 2px solid #D1D1D1; }
+.pdp-thumbs button { flex: 0 0 84px; height: 84px; padding: 0; border: 1px solid rgba(170, 180, 194, .4); background: #07172D; cursor: pointer; }
+.pdp-thumbs button.is-active { border: 2px solid #F5B544; }
 .pdp-thumbs img { width: 100%; height: 100%; object-fit: cover; }
-.pdp-acc { border: 1px solid rgba(209, 209, 209, .24); background: #222222; padding: 14px 16px; margin-bottom: 12px; }
+.pdp-acc { border: 1px solid rgba(170, 180, 194, .24); background: #07172D; padding: 14px 16px; margin-bottom: 12px; }
 .pdp-acc summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-.pdp-acc p { margin: 10px 0 0; font-size: 13px; color: #929292; line-height: 1.6; }
-.acc-pill { padding: 9px 18px; background: #222222; color: #FAFAFA; border: 1px solid rgba(209, 209, 209, .24); cursor: pointer; }
-.acc-pill.is-active { background: #D1D1D1; color: #222222; }
+.pdp-acc p { margin: 10px 0 0; font-size: 13px; color: #AAB4C2; line-height: 1.6; }
+.acc-pill { padding: 9px 18px; background: #07172D; color: #FFFFFF; border: 1px solid rgba(170, 180, 194, .24); cursor: pointer; }
+.acc-pill.is-active { background: #F5B544; color: #07172D; }
 @media (max-width: 768px) { .pdp-grid { grid-template-columns: 1fr; } .pdp-thumbs button { flex-basis: 64px; height: 64px; } }
 
-.moda-categories, .categories-section, #categories-section, .pdp-recommended-section, .cart-drawer { background-color: #929292; }
-#categories-section *, .pdp-recommended-section h2, .pdp-recommended-section h3 { color: #222222; }
-#categories-section * { background-color: transparent !important; border-color: #222222; }
+.moda-categories, .categories-section, #categories-section, .pdp-recommended-section, .cart-drawer { background-color: #AAB4C2; }
 
-#categories-section, .categories-section, .moda-categories { background-color: #D1D1D1 !important; }
-#categories-section *, .categories-section *, .moda-categories * { color: #222222 !important; border-color: #929292; }
-#categories-section [class*="circle"], #categories-section [class*="icon"] { background-color: #FAFAFA; }
+:root { --gold: #F5B544; --gold-hover: #E0A53D; }
+html, body, .aerox-app { background: #07172D; color: #FFFFFF; }
+.catalog-card, .modal-card, .cart-drawer, .pdp-acc, .site-footer .footer-newsletter-form { background-color: #142944; }
+.aerox-hero { background: radial-gradient(120% 90% at 20% 20%, #122A4D 0%, #07172D 70%); }
+.nav-brand-sub, .footer-brand-sub, .aerox-hero-highlight, .nav-link-btn.is-active, .footer-heading:first-child { color: #F5B544; }
+.aerox-btn-tan { background: #F5B544; border-color: #F5B544; color: #07172D; border-radius: 4px; }
+.aerox-hero-visual, .catalog-card .product-card-img-box { border-radius: 8px; overflow: hidden; }
+#categories-section, .categories-section, .moda-categories, section:has(.aerox-cat-circle) { background-color: #F5F1EC; }
+section:has(.aerox-cat-circle) :is(.aerox-cat-name, .aerox-cat-link, .aerox-cat-circle, svg) { color: #07172D; }
+.aerox-cat-circle { background: transparent; border-color: rgba(7, 23, 45, .35); }
+
+/* navy reference look */
+.aerox-home-card-title { color: #FFFFFF; }
+.aerox-home-card-price, .aerox-section-header span:first-child, .aerox-promo-eyebrow, .aerox-promo-eyebrow--light, .aerox-hero-eyebrow, .footer-heading:first-of-type { color: #F5B544; }
+.aerox-home-card-media { border-radius: 8px; overflow: hidden; }
+.aerox-promos, .aerox-trust, .site-footer { background: #07172D; }
+.aerox-trust { border-top: 1px solid rgba(170, 180, 194,.3); border-bottom: 1px solid rgba(170, 180, 194,.3); }
+.aerox-promo-card, .aerox-promo-card--light, .aerox-promo-card--dark { background: #142944; border: 1px solid rgba(170, 180, 194,.4); border-radius: 8px; overflow: hidden; }
+.aerox-promo-title, .aerox-trust-title { color: #FFFFFF; }
+.aerox-promo-sub, .aerox-trust-desc { color: #C5CEDE; }
+.aerox-trust-icon { color: #FFFFFF; }
+.aerox-promo-card--dark .aerox-promo-copy button { background: transparent; border: 1px solid #F5B544; color: #F5B544; border-radius: 4px; }
+.nav-admin-btn { border-color: #F5B544; color: #F5B544; }
+
+.aerox-home-card { background: #142944; border-radius: 8px; overflow: hidden; }
+.aerox-home-card-body { padding: 4px 12px 14px; }
+.aerox-home-card-meta { color: #AAB4C2; }
+.footer-heading { color: #FFFFFF !important; }
+.footer-grid > div:nth-child(2) .footer-heading { color: #F5B544 !important; }
+@media (min-width: 1000px) { .aerox-hero-title { font-size: clamp(38px, 4.1vw, 54px); white-space: nowrap; } }
+
+/* category hover: keep the icon visible on the dark circle */
+section:has(.aerox-cat-circle) :is(button, a, div):hover > .aerox-cat-circle,
+section:has(.aerox-cat-circle) .aerox-cat-circle:hover { background: #07172D; border-color: #F5B544; color: #F5B544; }
+section:has(.aerox-cat-circle) :is(button, a, div):hover > .aerox-cat-circle svg,
+section:has(.aerox-cat-circle) .aerox-cat-circle:hover svg { color: #F5B544; }
+
+.pdp-recommended-section { background: #07172D !important; border-top: 1px solid rgba(170, 180, 194, .25); }
+
+/* You May Also Like: white section */
+.pdp-recommended-section { background: #FFFFFF !important; }
+.pdp-recommended-section :is(h2, h3:not(article h3), button:not(article button), a) { color: #07172D !important; }
+.pdp-recommended-section article h3 { color: #FFFFFF !important; }
+
+/* selected / hover buttons: text always visible */
+.category-pill-btn.is-active,
+.category-pill-btn.is-active:hover { background-color: #F5B544; color: #07172D; }
+
+
+/* white trust strip */
+.aerox-trust { background: #FFFFFF; }
+.aerox-trust .aerox-trust-title,
+.aerox-trust .aerox-trust-icon { color: #111111; }
+.aerox-trust .aerox-trust-desc { color: #555555; }
+.aerox-trust .aerox-trust-item { border-color: #E3E6EC; } 
